@@ -1,0 +1,1924 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>BCS-111 · Exam Prep</title>
+  <style>
+    :root {
+      --bg: #0e0e10;
+      --surface: #1c1c1e;
+      --surface-2: #2c2c2e;
+      --surface-3: #3a3a3c;
+      --hairline: rgba(255, 255, 255, 0.08);
+      --hairline-hover: rgba(255, 255, 255, 0.16);
+      --text: #f5f5f7;
+      --text-2: #98989d;
+      --text-3: #636366;
+      --green: #30d158;
+      --green-tint: rgba(48, 209, 88, 0.14);
+      --red: #ff453a;
+      --red-tint: rgba(255, 69, 58, 0.14);
+      --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", system-ui, "Segoe UI", Roboto, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font);
+      font-size: 16px;
+      line-height: 1.48;
+      -webkit-font-smoothing: antialiased;
+      overflow: hidden;
+    }
+
+    .wrap {
+      max-width: 640px;
+      height: 100dvh;
+      margin: 0 auto;
+      padding: max(14px, env(safe-area-inset-top)) 14px max(12px, env(safe-area-inset-bottom));
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    /* Top bar */
+    .header {
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .title {
+      font-size: 17px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      margin: 0;
+      color: var(--text);
+      white-space: nowrap;
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      color: var(--text-2);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .text-btn {
+      background: none;
+      border: none;
+      padding: 5px 8px;
+      color: var(--text-2);
+      font-family: var(--font);
+      font-size: 13px;
+      cursor: pointer;
+      border-radius: 7px;
+      transition: color 0.15s, background-color 0.15s;
+    }
+
+    .text-btn:hover {
+      color: var(--text);
+      background: var(--surface);
+    }
+
+    /* iOS Segmented Control */
+    .segmented {
+      flex-shrink: 0;
+      display: grid;
+      grid-template-columns: 1fr 0.9fr 1fr 0.8fr 0.85fr 0.95fr;
+      background: var(--surface);
+      padding: 3px;
+      border-radius: 11px;
+      gap: 2px;
+      border: 1px solid var(--hairline);
+    }
+
+    .seg-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-2);
+      font-family: var(--font);
+      font-size: 12.5px;
+      font-weight: 500;
+      padding: 7px 4px;
+      border-radius: 8px;
+      cursor: pointer;
+      white-space: nowrap;
+      text-align: center;
+      transition: background-color 0.18s ease, color 0.18s ease;
+    }
+
+    .seg-btn:hover {
+      color: var(--text);
+    }
+
+    .seg-btn.active {
+      background: var(--surface-3);
+      color: var(--text);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+    }
+
+    /* Subbar */
+    .subbar {
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin: 10px 0 8px;
+    }
+
+    .counter {
+      font-size: 13px;
+      color: var(--text-2);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .subbar-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .topic-select {
+      appearance: none;
+      -webkit-appearance: none;
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+      color: var(--text-2);
+      font-family: var(--font);
+      font-size: 12.5px;
+      padding: 4px 24px 4px 9px;
+      border-radius: 8px;
+      cursor: pointer;
+      outline: none;
+      max-width: 185px;
+      text-overflow: ellipsis;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='11' height='11' viewBox='0 0 24 24' fill='none' stroke='%2398989d' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 7px center;
+    }
+
+    .topic-select:hover, .topic-select:focus {
+      border-color: var(--hairline-hover);
+      color: var(--text);
+    }
+
+    .chip-toggle {
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+      color: var(--text-2);
+      font-family: var(--font);
+      font-size: 12.5px;
+      padding: 4px 9px;
+      border-radius: 8px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .chip-toggle.active {
+      background: var(--text);
+      border-color: var(--text);
+      color: var(--bg);
+      font-weight: 500;
+    }
+
+    /* Hairline Progress */
+    .progress-line {
+      flex-shrink: 0;
+      height: 2px;
+      background: var(--surface-2);
+      border-radius: 2px;
+      overflow: hidden;
+      margin-bottom: 10px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: rgba(255, 255, 255, 0.65);
+      width: 0%;
+      transition: width 0.2s ease;
+    }
+
+    /* Main Stage fits single screen */
+    .stage {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .stage.notes-scroll {
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      margin-top: 10px;
+      padding-bottom: 12px;
+    }
+
+    /* Card */
+    .card {
+      flex: 1 1 auto;
+      min-height: 0;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+      border-radius: 18px;
+      padding: 18px 18px 20px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card-meta {
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+      font-size: 12.5px;
+      color: var(--text-2);
+    }
+
+    .known-pill {
+      background: transparent;
+      border: 1px solid var(--hairline);
+      color: var(--text-2);
+      font-family: var(--font);
+      font-size: 12px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .known-pill.known {
+      background: var(--green-tint);
+      border-color: rgba(48, 209, 88, 0.35);
+      color: var(--green);
+    }
+
+    /* Flashcard */
+    .flashcard {
+      justify-content: space-between;
+      cursor: pointer;
+    }
+
+    .fc-body {
+      margin: auto 0;
+      padding: 6px 0;
+    }
+
+    .fc-q {
+      font-size: 18px;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      line-height: 1.42;
+      color: var(--text);
+      margin: 0;
+    }
+
+    .fc-a {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--hairline);
+      font-size: 15px;
+      line-height: 1.56;
+      color: #d1d1d6;
+    }
+
+    .fc-a strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .fc-tap-note {
+      margin-top: 14px;
+      font-size: 13px;
+      color: var(--text-3);
+    }
+
+    /* Bottom Nav pinned inside single screen */
+    .nav-row {
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 10px;
+    }
+
+    .btn {
+      min-height: 44px;
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+      color: var(--text);
+      font-family: var(--font);
+      font-size: 14px;
+      font-weight: 500;
+      padding: 10px 16px;
+      border-radius: 12px;
+      cursor: pointer;
+      flex: 1;
+      transition: background-color 0.15s, border-color 0.15s, opacity 0.15s;
+    }
+
+    .btn:hover:not(:disabled) {
+      background: var(--surface-2);
+      border-color: var(--hairline-hover);
+    }
+
+    .btn:disabled {
+      opacity: 0.35;
+      cursor: default;
+    }
+
+    .btn-white {
+      background: var(--text);
+      border-color: var(--text);
+      color: var(--bg);
+      font-weight: 600;
+    }
+
+    .btn-white:hover:not(:disabled) {
+      background: #e2e2e7;
+      border-color: #e2e2e7;
+    }
+
+    /* Questions */
+    .q-prompt {
+      font-size: 16.5px;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      line-height: 1.44;
+      color: var(--text);
+      margin: 0 0 14px;
+    }
+
+    .options {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .opt {
+      width: 100%;
+      min-height: 44px;
+      text-align: left;
+      background: var(--surface-2);
+      border: 1px solid transparent;
+      color: var(--text);
+      font-family: var(--font);
+      font-size: 14.5px;
+      line-height: 1.38;
+      padding: 10px 14px;
+      border-radius: 12px;
+      cursor: pointer;
+    }
+
+    .opt:hover:not(:disabled) {
+      background: var(--surface-3);
+    }
+
+    .opt:disabled {
+      cursor: default;
+    }
+
+    .opt.correct {
+      background: var(--green-tint);
+      border-color: rgba(48, 209, 88, 0.45);
+    }
+
+    .opt.wrong {
+      background: var(--red-tint);
+      border-color: rgba(255, 69, 58, 0.45);
+    }
+
+    /* True / False */
+    .tf-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    .tf-row .opt {
+      text-align: center;
+      font-weight: 500;
+      padding: 14px;
+    }
+
+    /* Fill in the Blank */
+    .fib-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .fib-input {
+      flex: 1;
+      min-width: 0;
+      min-height: 44px;
+      background: var(--surface-2);
+      border: 1px solid var(--hairline);
+      color: var(--text);
+      font-family: var(--font);
+      font-size: 16px;
+      padding: 10px 13px;
+      border-radius: 12px;
+      outline: none;
+    }
+
+    .fib-input::placeholder {
+      color: var(--text-3);
+    }
+
+    .fib-input:focus {
+      border-color: var(--hairline-hover);
+    }
+
+    .fib-input.correct {
+      background: var(--green-tint);
+      border-color: rgba(48, 209, 88, 0.45);
+    }
+
+    .fib-input.wrong {
+      background: var(--red-tint);
+      border-color: rgba(255, 69, 58, 0.45);
+    }
+
+    .fib-submit {
+      flex: 0 0 auto;
+      min-width: 82px;
+    }
+
+    .fib-hint {
+      margin-top: 10px;
+      font-size: 13.5px;
+      color: var(--text-2);
+    }
+
+    /* Feedback */
+    .feedback {
+      margin-top: 12px;
+      padding: 11px 13px;
+      border-radius: 11px;
+      font-size: 13.5px;
+      line-height: 1.45;
+      color: #d1d1d6;
+    }
+
+    .feedback.correct { background: var(--green-tint); }
+    .feedback.wrong { background: var(--red-tint); }
+
+    .feedback-head {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 2px;
+    }
+
+    .feedback.correct .feedback-head { color: var(--green); }
+    .feedback.wrong .feedback-head { color: var(--red); }
+
+    /* Written Q&A */
+    .qa-answer {
+      margin-top: 4px;
+      padding-top: 12px;
+      border-top: 1px solid var(--hairline);
+      font-size: 14.5px;
+      line-height: 1.56;
+      color: #d1d1d6;
+    }
+
+    .qa-answer p {
+      margin: 0 0 8px;
+    }
+
+    .qa-answer ul, .qa-answer ol {
+      margin: 6px 0 8px;
+      padding-left: 18px;
+    }
+
+    .qa-answer li {
+      margin-bottom: 5px;
+    }
+
+    .qa-answer strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .qa-diagram {
+      margin: 10px 0;
+      padding: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--hairline);
+      border-radius: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      font-size: 12.5px;
+      color: var(--text);
+    }
+
+    .dg-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      width: 100%;
+    }
+
+    .dg-box {
+      background: var(--surface);
+      border: 1px solid var(--hairline-hover);
+      border-radius: 8px;
+      padding: 5px 9px;
+      font-weight: 500;
+      text-align: center;
+    }
+
+    .dg-sub {
+      font-size: 11.5px;
+      color: var(--text-2);
+    }
+
+    .dg-arrow {
+      color: var(--text-2);
+      font-size: 12px;
+    }
+
+    .qa-answer .table-scroll {
+      margin: 10px 0;
+    }
+
+    .qa-scratch {
+      width: 100%;
+      min-height: 120px;
+      background: var(--surface-2);
+      border: 1px solid var(--hairline);
+      color: var(--text);
+      font-family: var(--font);
+      font-size: 15.5px;
+      line-height: 1.48;
+      padding: 11px 13px;
+      border-radius: 12px;
+      outline: none;
+      resize: vertical;
+    }
+
+    .qa-scratch::placeholder {
+      color: var(--text-3);
+    }
+
+    .qa-scratch:focus {
+      border-color: var(--hairline-hover);
+    }
+
+    /* Notes */
+    .notes-card {
+      flex: none;
+      overflow: visible;
+    }
+
+    .notes-block {
+      margin-bottom: 22px;
+    }
+
+    .notes-block:last-child {
+      margin-bottom: 0;
+    }
+
+    .notes-title {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text);
+      margin: 0 0 10px;
+    }
+
+    .table-scroll {
+      overflow-x: auto;
+      border: 1px solid var(--hairline);
+      border-radius: 12px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--hairline);
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--surface-2);
+      color: var(--text);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    td { color: #d1d1d6; }
+    tr:last-child td { border-bottom: none; }
+
+    .notes-ul {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 13.5px;
+      color: #d1d1d6;
+    }
+
+    .notes-ul li { margin-bottom: 6px; }
+    .notes-ul strong { color: var(--text); font-weight: 600; }
+
+    .hidden { display: none !important; }
+
+    @media (min-width: 720px) {
+      .wrap {
+        padding: 22px 18px 28px;
+        max-height: 760px;
+        margin-top: max(0px, calc((100dvh - 760px) / 2));
+      }
+      .seg-btn { font-size: 13px; }
+      .card { padding: 24px 24px 26px; }
+      .fc-q { font-size: 19px; }
+      .q-prompt { font-size: 17px; }
+    }
+
+    @media (max-width: 390px) {
+      .seg-btn { font-size: 11.5px; padding: 7px 2px; }
+      .title { font-size: 16px; }
+      .topic-select { max-width: 145px; font-size: 12px; }
+      .chip-toggle { font-size: 12px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="header">
+      <h1 class="title">BCS-111 · Exam Prep</h1>
+      <div class="header-right">
+        <span id="scoreSummary"></span>
+        <button class="text-btn" id="resetBtn" type="button">Reset</button>
+      </div>
+    </header>
+
+    <nav class="segmented" aria-label="Study mode">
+      <button class="seg-btn active" data-mode="flashcards" type="button">Cards</button>
+      <button class="seg-btn" data-mode="mcq" type="button">MCQs</button>
+      <button class="seg-btn" data-mode="fib" type="button">Blanks</button>
+      <button class="seg-btn" data-mode="tf" type="button">T/F</button>
+      <button class="seg-btn" data-mode="qa" type="button">Q&amp;A</button>
+      <button class="seg-btn" data-mode="notes" type="button">Notes</button>
+    </nav>
+
+    <div class="subbar" id="subbar">
+      <span class="counter" id="counter">1 of 60</span>
+      <div class="subbar-right">
+        <select class="topic-select" id="topicSelect" aria-label="Filter by topic"></select>
+        <button class="chip-toggle" id="modeToggleBtn" type="button"></button>
+      </div>
+    </div>
+
+    <div class="progress-line" id="progressLine">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+
+    <main class="stage" id="stage"></main>
+  </div>
+
+  <script>
+    const TOPICS = [
+      "All",
+      "Basics, CPU & Numbers",
+      "Memory, I/O & Utilities",
+      "Software, OS & Cloud",
+      "Networking & Web"
+    ];
+
+    /* 60 Flashcards (2 per topic across 30 high-priority topics) */
+    const FLASHCARDS = [
+      { id: "fc1", topic: "Basics, CPU & Numbers", q: "How do you convert a Decimal integer AND fraction (e.g. 41.6875) into Binary?", a: "For the <strong>integer part</strong>, divide repeatedly by 2 and read remainders bottom-to-top (41 -> 101001). For the <strong>fractional part</strong>, multiply repeatedly by 2 and take the integer carries top-to-bottom (0.6875 -> .1011). Result: <strong>101001.1011</strong>." },
+      { id: "fc2", topic: "Basics, CPU & Numbers", q: "What is the fast grouping rule to convert between Binary, Octal, and Hexadecimal?", a: "Group binary digits from the radix point outward: <strong>3 bits per Octal digit</strong> (2^3 = 8) and <strong>4 bits per Hexadecimal digit</strong> (2^4 = 16). Pad outer ends with 0s if needed." },
+      { id: "fc3", topic: "Basics, CPU & Numbers", q: "What core switching technology distinguishes each of the five computer generations?", a: "1st (1940–56): <strong>Vacuum Tubes</strong> · 2nd (1956–63): <strong>Transistors</strong> · 3rd (1964–71): <strong>Integrated Circuits (ICs)</strong> · 4th (1971–Present): <strong>Microprocessors (LSI/VLSI)</strong> · 5th: <strong>AI &amp; Massive Parallel Processing</strong>." },
+      { id: "fc4", topic: "Basics, CPU & Numbers", q: "Why were transistors invented at Bell Labs (1947) a breakthrough over vacuum tubes?", a: "Vacuum tubes (e.g. ENIAC's 18,000 tubes) generated intense heat, burned out often, and were bulky. Transistors moved electrons through <strong>solid semiconductor material</strong>, making computers smaller, faster, cheaper, and reliable." },
+      { id: "fc5", topic: "Basics, CPU & Numbers", q: "What is John Von Neumann's Stored Program Concept?", a: "Both <strong>program instructions and data</strong> are stored together in the <strong>same main Memory</strong> (RAM), rather than hardwired by switches/cables as in ENIAC, allowing programs to be fetched, decoded, modified, and looped automatically." },
+      { id: "fc6", topic: "Basics, CPU & Numbers", q: "Name the four functional blocks in Von Neumann Architecture.", a: "<strong>Memory</strong> (holds instructions + data), <strong>Control Unit (CU)</strong> (fetches/interprets), <strong>ALU with Accumulator</strong> (performs math/logic), and <strong>Input / Output</strong> units." },
+      { id: "fc7", topic: "Basics, CPU & Numbers", q: "What are the three components of the CPU and the three lines of the System Bus?", a: "CPU components: <strong>ALU</strong> (math &amp; logic), <strong>Control Unit</strong> (timing &amp; control signals), and <strong>Registers</strong> (high-speed local storage). System Bus lines: <strong>Data Bus, Address Bus, and Control Bus</strong>." },
+      { id: "fc8", topic: "Basics, CPU & Numbers", q: "Distinguish between Hardwired Control Unit and Microprogrammed Control Unit.", a: "<strong>Hardwired CU</strong> uses fixed combinational logic circuits (very fast, used in RISC, hard to modify). <strong>Microprogrammed CU</strong> stores control signals as microinstructions in PROM control memory (flexible, used in CISC)." },
+      { id: "fc9", topic: "Basics, CPU & Numbers", q: "Compare 7-bit ASCII and Unicode.", a: "<strong>ASCII</strong> is a 7-bit code (8 bits with parity) representing <strong>128 characters</strong> (33 control + 94 printable + space), designed for English. <strong>Unicode</strong> supports <strong>&gt;107,000 characters</strong> across 90+ scripts via UTF-8, UCS-2, and UTF-16." },
+      { id: "fc10", topic: "Basics, CPU & Numbers", q: "How many bits (n) are needed to represent m unique symbols, and how do Analog, Digital, and Hybrid computers differ?", a: "Choose smallest n such that <strong>2^n &gt;= m</strong>. <strong>Analog</strong> measures continuous signals (approximate); <strong>Digital</strong> counts discrete 0/1 states (accurate); <strong>Hybrid</strong> combines analog measurement with digital logic/control via converters." },
+      { id: "fc11", topic: "Basics, CPU & Numbers", q: "What are the four stages of the Machine Instruction Execution Cycle and the two parts of an instruction?", a: "An instruction has an <strong>Opcode</strong> (operation) and <strong>Operands</strong> (data/addresses). Its 4 stages are: <strong>Fetch → Decode → Execute → Write-back</strong> (with 400–550 instructions typically supported)." },
+      { id: "fc12", topic: "Basics, CPU & Numbers", q: "Explain Charles Babbage's Analytical Engine and its two main mechanical units.", a: "First design for a general-purpose programmable computer: contained a <strong>Store</strong> (memory) and a <strong>Mill</strong> (processor), supporting <strong>branching, looping, microprogramming, parallel processing, latching, and polling</strong>." },
+      { id: "fc13", topic: "Basics, CPU & Numbers", q: "Contrast Mainframe Computers and Supercomputers.", a: "<strong>Mainframes</strong> (32-bit, IBM 3000/DEC/ICL) handle multi-user banking/airline databases and WAN control. <strong>Supercomputers</strong> (PARAM by C-DAC, Tianhe-1A, Cray Jaguar) run up to trillions of ops/sec for climate modeling, weapons, and physics." },
+      { id: "fc14", topic: "Basics, CPU & Numbers", q: "What happens during Booting and POST when you switch on a PC?", a: "ROM firmware runs <strong>POST (Power On Self Test)</strong> to check hardware health and alert errors, then the bootstrap loader (IPL) loads the Operating System from disk into RAM." },
+      { id: "fc15", topic: "Basics, CPU & Numbers", q: "List the 6 Limitations of a Computer stated in IGNOU Block 1 Unit 1.", a: "(1) Programmed &amp; supervised by humans, (2) No intelligence of its own, (3) No self-care/maintenance, (4) Emotionless, (5) Cannot think independently (even AI depends on human rules), (6) Rigid memory retrieval (cannot think randomly)." },
+
+      { id: "fc16", topic: "Memory, I/O & Utilities", q: "Why does a computer need RAM even when it has a huge Hard Disk?", a: "Disk access takes <strong>milliseconds (5–20 ms)</strong> while RAM takes <strong>nanoseconds (50–70 ns)</strong>—thousands of times faster. Running programs directly off HDD would bottleneck the CPU, so active code/data must sit in RAM." },
+      { id: "fc17", topic: "Memory, I/O & Utilities", q: "Compare SRAM and DRAM.", a: "<strong>SRAM (Static RAM)</strong> uses 6-transistor flip-flops, needs no periodic refresh, is faster and costlier, and is used in <strong>Cache memory</strong>. <strong>DRAM (Dynamic RAM)</strong> uses leaky capacitors needing refresh every few ms, is denser/cheaper, and forms <strong>Main Memory</strong>." },
+      { id: "fc18", topic: "Memory, I/O & Utilities", q: "Contrast ROM, PROM, EPROM, and EEPROM.", a: "<strong>ROM</strong>: permanently mask-programmed at factory. <strong>PROM</strong>: one-time programmable with PROM burner. <strong>EPROM</strong>: erased using ultraviolet (UV) light. <strong>EEPROM</strong>: erased and rewritten electrically without removing the chip." },
+      { id: "fc19", topic: "Memory, I/O & Utilities", q: "What is Cache Memory and what are typical access times in the memory hierarchy?", a: "<strong>Cache</strong> (2–3% of RAM size) is tiny, ultra-fast SRAM holding frequently used blocks between CPU and RAM. Hierarchy: <strong>Registers (0.5–2 ns) → Cache (0.5–2.5 ns) → RAM (50–70 ns) → Magnetic Disk (5–20 ms) → Magnetic Tape</strong>." },
+      { id: "fc20", topic: "Memory, I/O & Utilities", q: "State the formulas for Hard Disk Pack Capacity and Recording Density.", a: "Usable surfaces <strong>m = 2n</strong> (for n platters). <strong>Capacity = m × t × p × s bytes</strong> (surfaces × tracks × sectors × bytes/sector). <strong>Recording Density = (s × p) / (π × d) bytes/inch</strong>." },
+      { id: "fc21", topic: "Memory, I/O & Utilities", q: "State the formula for Magnetic Tape storage capacity and give an IGNOU example.", a: "<strong>Tape Capacity = Recording Density × Tape Length</strong>. Example: a 3400-ft tape at 900 bpi holds 3400 × 12 × 900 = <strong>36,720,000 bytes (~35 MB)</strong> via sequential access." },
+      { id: "fc22", topic: "Memory, I/O & Utilities", q: "Define Track, Sector, Cylinder, and Disk Address on a Hard Disk.", a: "Each platter face has concentric rings (<strong>Tracks</strong>, up to ~800) split into arcs (<strong>Sectors</strong>, 10–100, typically 512 B). Matching tracks at the same radius across all platters form a <strong>Cylinder</strong>. Disk address = <strong>[Drive, Cylinder, Surface, Sector]</strong>." },
+      { id: "fc23", topic: "Memory, I/O & Utilities", q: "Define Seek Time, Latency Time, and Access Time for a Hard Disk.", a: "<strong>Seek Time (Ts)</strong>: time to move R/W head arm to the target track (avg 10–15 ms; 0 for fixed-head). <strong>Latency Time (tL)</strong>: rotational delay for target sector to pass under head. <strong>Access Time = Seek Time + Latency Time</strong> (avg 10–100 ms)." },
+      { id: "fc24", topic: "Memory, I/O & Utilities", q: "Compare CD-ROM, WORM (CD-R), CD-RW, and DVD.", a: "<strong>CD-ROM</strong>: 12 cm, ~650 MB read-only spiral track (CLV, 1X = 150 KB/s). <strong>WORM/CD-R</strong>: Write Once Read Many. <strong>CD-RW</strong>: phase-change laser erasable. <strong>DVD</strong>: shorter-wavelength laser, 4.7 GB (single) to 8.5/17/20 GB (1X = 1.38 MB/s)." },
+      { id: "fc25", topic: "Memory, I/O & Utilities", q: "What is a Winchester Disk? Is it optical or magnetic?", a: "It is a <strong>sealed, air-filtered magnetic hard disk</strong> developed by IBM in Winchester, NY (originally 30 MB fixed + 30 MB removable, hence '30-30', typically 7200 rpm). Even though often asked next to optical disks in IGNOU exams, it is magnetic!" },
+      { id: "fc26", topic: "Memory, I/O & Utilities", q: "Compare CRT, LCD, and LED monitors.", a: "<strong>CRT</strong>: bulky vacuum tube with electron gun + phosphor screen, variable resolution. <strong>LCD</strong> (TFT active matrix): thin, low radiation, flicker-free, fixed native resolution. <strong>LED</strong>: semiconductor diodes offering <strong>~3x longer life</strong>, low warm-up, low space, and flicker-free output." },
+      { id: "fc27", topic: "Memory, I/O & Utilities", q: "Compare Impact Printers vs Non-Impact Printers with examples.", a: "<strong>Impact Printers</strong> strike an inked ribbon against paper (noisy, support carbon copies): <strong>Daisy-Wheel, Dot-Matrix (50–400 cps), Line/Drum/Chain (300–2500 lpm)</strong>. <strong>Non-Impact</strong> do not strike paper (quiet, fast): <strong>Inkjet (≥700 cps), Laser (10–200 ppm), Thermal</strong>." },
+      { id: "fc28", topic: "Memory, I/O & Utilities", q: "How do Light Pen, OMR, MICR, and Bar Code Reader work?", a: "<strong>Light Pen</strong> detects CRT raster beam timing (does not work on LCD). <strong>OMR</strong> scans pencil/pen marks on exam sheets. <strong>MICR</strong> reads magnetic iron-oxide ink in bank cheques (<strong>E13B font</strong>: digits 0–9 + 4 symbols). <strong>Bar Code</strong> decodes 13-digit optical stripes." },
+      { id: "fc29", topic: "Memory, I/O & Utilities", q: "Compare Parallel, Serial, USB, and SCSI computer ports.", a: "<strong>Parallel</strong>: 8 bits simultaneously, fast short-range (printers). <strong>Serial</strong>: 1 bit at a time, long-range (modems). <strong>USB</strong>: Plug-and-Play serial bus supporting up to <strong>127 devices</strong>. <strong>SCSI</strong>: 32-bit fast parallel interface daisy-chaining up to <strong>7 devices</strong> (HDDs, scanners)." },
+      { id: "fc30", topic: "Memory, I/O & Utilities", q: "What do Disk Defragmenter and CHKDSK (/f and /r) do?", a: "<strong>Disk Defragmenter</strong> rearranges scattered non-contiguous file fragments into contiguous sectors to reduce head travel and speed up disk reads. <strong>CHKDSK</strong> checks disk integrity: <strong>/f</strong> fixes file-system errors; <strong>/r</strong> locates bad sectors and recovers readable data." },
+      { id: "fc31", topic: "Memory, I/O & Utilities", q: "How do Data Compression (.zip) and System Restore differ?", a: "<strong>Data Compression</strong> shrinks files (text compresses far more than JPEG/video, e.g. 6.5 MB → 2.5 MB) for faster transfer &amp; optional encryption. <strong>System Restore</strong> rolls back Windows system files (.dll/.exe) and registry to an earlier Restore Point without touching personal files." },
+      { id: "fc32", topic: "Memory, I/O & Utilities", q: "Why can't a Magnetic Disk act strictly as Random Access, and why do Optical Disks last longer?", a: "Magnetic disks have <strong>semi-random access</strong> (random move to track + sequential wait along track for sector). Optical disks use non-contact laser beams, eliminating head crashes and giving a <strong>15–20 year lifespan</strong>." },
+      { id: "fc33", topic: "Memory, I/O & Utilities", q: "Contrast Monochrome vs Color Laser Printers and Drum vs Flat-Bed Plotters.", a: "<strong>Monochrome Laser</strong> uses 1 black toner cartridge; <strong>Color Laser</strong> uses 4 toners (CMYK) costing 5–10x more. <strong>Drum Plotters</strong> roll paper over a spinning drum; <strong>Flat-Bed Plotters</strong> hold flat paper stationary while arms move the pen for large CAD blueprints." },
+
+      { id: "fc34", topic: "Software, OS & Cloud", q: "Compare Assembler, Compiler, Interpreter, and Linker.", a: "<strong>Assembler</strong> translates assembly code → machine code. <strong>Compiler</strong> translates an entire high-level program into object code (Lexical, Syntax, Semantic, CodeGen). <strong>Interpreter</strong> executes line-by-line without saving object code. <strong>Linker</strong> merges object files + libraries into an executable." },
+      { id: "fc35", topic: "Software, OS & Cloud", q: "Why does Software need a License and when were software licenses unbundled from hardware?", a: "Software was bundled free with mainframes until the <strong>late 1960s/early 1970s</strong>. Unbundling turned programs into copyrighted intellectual property sold under license agreements specifying legal copy limits, users, modifications, and warranty terms." },
+      { id: "fc36", topic: "Software, OS & Cloud", q: "What are the main types of Software Licenses in IGNOU Block 2 Unit 1?", a: "<strong>Individual License</strong> (Perpetual one-time buy vs Subscription term), <strong>Open Source License</strong> (freedom to view/modify/redistribute under OSD/GPL), and <strong>Commercial Licenses</strong> (Traditional seat, Transaction-based, Rental SaaS/PaaS, Technology Partnerships)." },
+      { id: "fc37", topic: "Software, OS & Cloud", q: "Distinguish between Virus, Worm, and Trojan Horse.", a: "<strong>Virus</strong> attaches itself to a host file/doc and executes when opened (Randex, Melissa.A). <strong>Worm</strong> is a standalone self-replicating program spreading over networks/email automatically (Sobig.D, Bugbear.B). <strong>Trojan Horse</strong> hides inside an appealing program (e.g. saxophone.wav) and does NOT self-replicate." },
+      { id: "fc38", topic: "Software, OS & Cloud", q: "Define Rootkit, Trap Door, Logic/Time Bomb, and Keystroke Logger.", a: "<strong>Rootkit</strong> conceals malicious processes from Task Manager. <strong>Trap Door</strong> creates a hidden bypass around authentication. <strong>Logic/Time Bomb</strong> triggers on a condition/date (e.g. Friday 13th) without replicating. <strong>Keylogger</strong> secretly records every keystroke typed." },
+      { id: "fc39", topic: "Software, OS & Cloud", q: "What three detection techniques do Antivirus tools use, and what are their drawbacks?", a: "Techniques: (1) <strong>Signature-based</strong> (known byte patterns), (2) <strong>Heuristic-based</strong> (rules for suspicious behavior), (3) <strong>File Emulation</strong> (running inside a virtual sandbox). Drawbacks: CPU overhead, false positives, zero-day lag, fake AV scams, kernel crashes." },
+      { id: "fc40", topic: "Software, OS & Cloud", q: "What are the 4 objectives of Open Source Software (OSS)?", a: "(1) Encourage <strong>grass-root innovation &amp; collaboration</strong>, (2) <strong>Lower software cost</strong> via freely usable source, (3) <strong>Improve software quality &amp; security</strong> through public peer review, and (4) <strong>Avoid vendor lock-in</strong>." },
+      { id: "fc41", topic: "Software, OS & Cloud", q: "Name the 6 OSD (Open Source Definition) compliance criteria in Block 2 Unit 1.", a: "(1) <strong>Free Redistribution</strong>, (2) <strong>Source Code included</strong>, (3) <strong>Derived Works allowed</strong>, (4) <strong>No discrimination against fields/applications</strong>, (5) <strong>License not specific to a product</strong>, (6) <strong>License must not restrict other software</strong>." },
+      { id: "fc42", topic: "Software, OS & Cloud", q: "What are IGNOU's 4 Key Features of Cloud Computing?", a: "<strong>Infrastructure Sharing</strong> (multi-tenant pools), <strong>Scalability</strong> (elastic capacity on demand), <strong>Self-Service</strong> (automated browser provisioning), and <strong>Pay-per-use</strong> (utility billing instead of large upfront licensing/hardware)." },
+      { id: "fc43", topic: "Software, OS & Cloud", q: "Contrast IaaS, PaaS, and SaaS with examples.", a: "<strong>IaaS</strong>: virtual servers/storage/network on rent (e.g. AWS EC2). <strong>PaaS</strong>: managed OS/runtime/DB platform to deploy custom apps (e.g. Windows Azure). <strong>SaaS</strong>: ready 'On-Demand' software accessed via thin browser client (e.g. Salesforce CRM vs on-premise Siebel)." },
+      { id: "fc44", topic: "Software, OS & Cloud", q: "Compare Batch Processing, Multiprogramming, and Time-Sharing Systems.", a: "<strong>Batch</strong> groups similar jobs via Monitor with no user interaction. <strong>Multiprogramming</strong> keeps several jobs in RAM using JCL to <strong>maximize CPU utilization</strong> (overlaps CPU &amp; I/O). <strong>Time-Sharing</strong> cycles tiny CPU quanta among users via terminals to <strong>minimize response time</strong>." },
+      { id: "fc45", topic: "Software, OS & Cloud", q: "What is the LAMP stack and how do commercial OSS vendors like Red Hat make money?", a: "<strong>LAMP</strong> stands for <strong>Linux, Apache, MySQL, and PHP/Perl/Python</strong>. Vendors like Red Hat earn revenue by selling <strong>enterprise technical support, training, certification, and integration services</strong> rather than source licenses." },
+
+      { id: "fc46", topic: "Networking & Web", q: "Compare Bus, Star, Ring, and Tree network topologies.", a: "<strong>Bus</strong>: single backbone cable + terminators, cheap cable, degrades under load. <strong>Star</strong>: central hub/switch, easy fault isolation, central point of failure. <strong>Ring</strong>: active loop passing a token (IBM Token Ring/FDDI), equal access, break stalls ring. <strong>Tree</strong>: hierarchical stars on a bus backbone." },
+      { id: "fc47", topic: "Networking & Web", q: "How do Hub, Switch, and Router differ in intelligence and OSI layer?", a: "<strong>Hub (Layer 1)</strong> broadcasts every packet to all ports. <strong>Switch (Layer 2)</strong> learns MAC addresses per port and forwards frames only to the target port (best for 20+ users). <strong>Router (Layer 3)</strong> routes IP packets across networks along the optimal path." },
+      { id: "fc48", topic: "Networking & Web", q: "Define Repeater, Bridge, Gateway, and Modem.", a: "<strong>Repeater</strong> (Layer 1) boosts attenuated signals over long runs. <strong>Bridge</strong> (Layer 2) filters/connects LAN segments via MAC. <strong>Gateway</strong> (all 7 layers) translates protocols between dissimilar networks. <strong>Modem</strong> modulates digital bits onto analog lines and demodulates back." },
+      { id: "fc49", topic: "Networking & Web", q: "Describe the IPv4 Address Structure and name the three Private non-routable IPv4 ranges.", a: "IPv4 is a <strong>32-bit (4-byte)</strong> dotted-decimal address of 4 octets (0–255), split by a <strong>Subnet Mask</strong> (e.g. 255.255.255.0) into <strong>Network ID + Host/Device ID</strong>. Private ranges: <strong>10.0.0.0/8, 172.16.0.0–172.31.255.255, and 192.168.0.0/16</strong> (IPv6 = 128-bit)." },
+      { id: "fc50", topic: "Networking & Web", q: "Distinguish between a URL and an IP Address.", a: "A <strong>URL</strong> (e.g. http://www.ignou.ac.in:80/index.html) is a human-readable <strong>Uniform Resource Locator</strong> giving protocol, FQDN, optional port, and file path. An <strong>IP Address</strong> (e.g. 192.168.1.10) is a numeric 32-bit network address used by routers to locate hosts." },
+      { id: "fc51", topic: "Networking & Web", q: "What is DNS (1983) and what are its three resolution actions?", a: "<strong>Domain Name System</strong> (Univ. of Wisconsin, 1983) is a hierarchical distributed database translating domain names (in → ac → ignou) into IP addresses: (1) Browser sends domain to local DNS resolver, (2) Query climbs root/TLD/authoritative DNS servers, (3) Mapped IP returns to client." },
+      { id: "fc52", topic: "Networking & Web", q: "List all 7 Layers of the OSI Reference Model from Layer 1 to Layer 7.", a: "1. <strong>Physical</strong> (bits/signals) · 2. <strong>Data-Link</strong> (frames/MAC/errors) · 3. <strong>Network</strong> (packets/IP/routing) · 4. <strong>Transport</strong> (segments/TCP-UDP) · 5. <strong>Session</strong> (dialogs/sync) · 6. <strong>Presentation</strong> (encrypt/compress/syntax) · 7. <strong>Application</strong> (user network services)." },
+      { id: "fc53", topic: "Networking & Web", q: "List the 4 Layers of the TCP/IP Model and map them to OSI.", a: "1. <strong>Host-to-Host Network</strong> (OSI Physical + Data-Link: PPP/Ethernet) · 2. <strong>Internet</strong> (OSI Network: IP, IPSec, routing) · 3. <strong>Transport</strong> (OSI Transport: TCP reliable vs UDP fast) · 4. <strong>Application</strong> (OSI Session+Pres+App: HTTP 80, FTP 21, SMTP)." },
+      { id: "fc54", topic: "Networking & Web", q: "What are Browser Cookies? Can a cookie spread a computer virus?", a: "A <strong>Cookie</strong> is a small plain-text message sent by a web server, stored by the browser, and returned on future requests to remember logins/preferences. Cookies are <strong>NOT executable programs</strong> so they cannot spread viruses or read your HDD, though shared-PC cookies pose privacy risks." },
+      { id: "fc55", topic: "Networking & Web", q: "What is a Proxy Server and how does it improve web performance and security?", a: "A <strong>Proxy Server</strong> acts as an intermediary between client browsers and web servers (default IE port <strong>8080</strong>). It <strong>caches</strong> fetched pages so later users get instant local copies, <strong>filters/blocks</strong> banned sites, and hides internal LAN IPs." },
+      { id: "fc56", topic: "Networking & Web", q: "What is a Wiki? Who invented it, and what powers Wikipedia & IGNOU's Vedyadhara?", a: "<strong>Wiki</strong> ('What I Know Is' / quick) is a collaborative website where users edit pages directly using simple markup and hyperlinks. Invented by <strong>Ward Cunningham (WikiWikiWeb, 1995)</strong>. Powered by <strong>MediaWiki</strong> for Wikipedia and IGNOU's <strong>Vedyadhara</strong>." },
+      { id: "fc57", topic: "Networking & Web", q: "State the three core characteristics of a Wiki.", a: "(1) Any authorized user can <strong>create/edit pages</strong> cleanly in a browser using simple markup, (2) Pages are easily <strong>cross-linked</strong>, and (3) Every page preserves a <strong>Discussion tab and complete revision history</strong>." },
+      { id: "fc58", topic: "Networking & Web", q: "Define E-Learning and name the 4 phases of E-Learning Content Development.", a: "<strong>E-Learning</strong> is academically facilitated electronic learning via multimedia, quizzes, and web conferencing. Its 4-phase content development model is: <strong>Analysis → Design (Storyboard) → Implementation → Verification</strong>." },
+      { id: "fc59", topic: "Networking & Web", q: "What does MOODLE stand for, and how does IGNOU use E-Learning?", a: "<strong>MOODLE</strong> = <strong>Modular Object-Oriented Dynamic Learning Environment</strong> (open-source LMS/CMS at moodle.org). IGNOU delivers online courses via <strong>ignouonline.ac.in</strong>, its <strong>Vedyadhara</strong> MediaWiki, and the Input Block <strong>'J'</strong> interactive learning model." },
+      { id: "fc60", topic: "Networking & Web", q: "Compare Circuit Switching vs Packet Switching, and Simplex vs Half vs Full Duplex.", a: "<strong>Circuit Switching</strong> reserves a dedicated path (voice calls); <strong>Packet Switching</strong> splits data into addressed packets sharing links (Internet). <strong>Simplex</strong> = 1-way (TV); <strong>Half Duplex</strong> = 2-way one at a time (walkie-talkie); <strong>Full Duplex</strong> = simultaneous 2-way (phone)." }
+    ];
+
+    /* 70 MCQs across all 30 exam topics */
+    const MCQS = [
+      { id: "m1", topic: "Basics, CPU & Numbers", q: "What is the binary equivalent of decimal 41.6875?", options: ["101001.1011", "101011.1101", "100101.1010", "110001.0111"], answer: 0, exp: "41 = 32+8+1 = 101001; 0.6875×2 = 1.375(1), 0.375×2 = 0.75(0), 0.75×2 = 1.5(1), 0.5×2 = 1.0(1) → 101001.1011 (IGNOU Block 1 Unit 2 solved example)." },
+      { id: "m2", topic: "Basics, CPU & Numbers", q: "Convert hexadecimal (2D5)16 into binary.", options: ["0010 1100 0101", "0010 1101 0101", "0010 1110 0101", "0011 1101 0101"], answer: 1, exp: "Each hex digit expands to 4 bits: 2 = 0010, D (13) = 1101, 5 = 0101 → 001011010101." },
+      { id: "m3", topic: "Basics, CPU & Numbers", q: "Convert binary (10100110101111)2 into hexadecimal.", options: ["29AF", "535F", "29BF", "19AE"], answer: 0, exp: "Group in 4s from right: 0010 (2) | 1001 (9) | 1010 (A) | 1111 (F) = (29AF)16." },
+      { id: "m4", topic: "Basics, CPU & Numbers", q: "What is the hexadecimal equivalent of octal (726)8?", options: ["1C6", "1D6", "396", "2D6"], answer: 1, exp: "726 octal = 111 010 110 binary = 0001 1101 0110 = 1D6 hex (= 470 decimal)." },
+      { id: "m5", topic: "Basics, CPU & Numbers", q: "What is the decimal value of hexadecimal (A3F)16?", options: ["2623", "2591", "2639", "2543"], answer: 0, exp: "10×256 + 3×16 + 15 = 2560 + 48 + 15 = 2623." },
+      { id: "m6", topic: "Basics, CPU & Numbers", q: "What is the minimum number of bits (n) required to encode 50 unique characters?", options: ["5 bits", "6 bits", "7 bits", "8 bits"], answer: 1, exp: "2^5 = 32 (< 50), whereas 2^6 = 64 (>= 50), so at least 6 bits are required." },
+      { id: "m7", topic: "Basics, CPU & Numbers", q: "Standard ASCII uses how many bits per character (before parity) and encodes how many total characters?", options: ["6 bits / 64", "7 bits / 128", "8 bits / 256", "16 bits / 65536"], answer: 1, exp: "IGNOU B1U2: ASCII is a 7-bit code (practically stored in 8 bits with a parity bit) giving 128 characters (33 control + 94 printable + space)." },
+      { id: "m8", topic: "Basics, CPU & Numbers", q: "Which statement accurately describes Fifth Generation computers?", options: ["Built around LSI microprocessors running COBOL only", "Use vacuum tubes with magnetic drums", "Focus on AI, neural networks, LISP/Prolog, and hundreds of parallel processors", "Introduced MSI silicon ICs doped with boron"], answer: 2, exp: "5th Generation focuses on Artificial Intelligence (LISP, Prolog), neural networks, NLP, and massive parallel processing." },
+      { id: "m9", topic: "Basics, CPU & Numbers", q: "In Table 1.1 of IGNOU Unit 1, which generation first introduced Operating Systems and minicomputers?", options: ["First Generation", "Second Generation", "Third Generation (1964–1971)", "Fourth Generation (1971–Present)"], answer: 2, exp: "Operating Systems ('Yes' in Table 1.1), ICs (SSI/MSI), BASIC, and minicomputers emerged in the Third Generation." },
+      { id: "m10", topic: "Basics, CPU & Numbers", q: "Which computer was designed by John Von Neumann with memory holding BOTH instructions and data?", options: ["ENIAC", "EDVAC", "UNIVAC-1", "IBM 1400"], answer: 1, exp: "EDVAC implemented the stored-program concept conceived by John Von Neumann." },
+      { id: "m11", topic: "Basics, CPU & Numbers", q: "In Von Neumann Architecture, which register sits inside the ALU to hold intermediate arithmetic results?", options: ["Program Counter", "Accumulator", "Instruction Register", "Stack Pointer"], answer: 1, exp: "IGNOU Unit 1 Figure 1.7 shows the Accumulator inside the ALU." },
+      { id: "m12", topic: "Basics, CPU & Numbers", q: "Which Control Unit design is faster, typically used in RISC CPUs, and cannot easily be modified after fabrication?", options: ["Microprogrammed Control Unit", "Hardwired Control Unit", "Firmware BIOS", "Virtual Memory Unit"], answer: 1, exp: "Hardwired CU uses fixed hardware gates (RISC, fast, non-modifiable), whereas Microprogrammed CU stores control memory in PROM (CISC)." },
+      { id: "m13", topic: "Basics, CPU & Numbers", q: "Which bus carries unidirectional memory/port addresses generated by the CPU?", options: ["Data Bus", "Address Bus", "Control Bus", "USB Bus"], answer: 1, exp: "Address Bus identifies the target memory location or I/O port; Data Bus transfers actual data bidirectionally; Control Bus carries Read/Write/Timing signals." },
+      { id: "m14", topic: "Basics, CPU & Numbers", q: "What are the two basic parts of a machine language instruction?", options: ["Bus and Clock", "Opcode and Operands", "Header and Payload", "Seed and Hash"], answer: 1, exp: "A machine instruction consists of an Opcode (what operation to execute) and Operands (data values or addresses)." },
+      { id: "m15", topic: "Basics, CPU & Numbers", q: "In Charles Babbage's Analytical Engine, what were the two core mechanical units called?", options: ["RAM and ROM", "Store and Mill", "Register and Bus", "Input and Output"], answer: 1, exp: "The 'Store' acted as memory for numbers and intermediate values, while the 'Mill' acted as the arithmetic processor." },
+      { id: "m16", topic: "Basics, CPU & Numbers", q: "Which pair of companies/supercomputers contains ONLY Supercomputers named in IGNOU Unit 1?", options: ["PARAM (C-DAC) and IBM Blue Gene/L", "IBM 360 and NCR 395", "DEC PDP-8 and Altair 8800", "Apple II and IBM PC-AT"], answer: 0, exp: "PARAM (India's C-DAC), IBM Blue Gene/L, Tianhe-1A, Roadrunner, and Cray Jaguar are Supercomputers cited in IGNOU Unit 1." },
+      { id: "m17", topic: "Basics, CPU & Numbers", q: "During PC startup, what diagnostic routine verifies hardware before loading the OS?", options: ["CHKDSK", "POST (Power On Self Test)", "DEFRAG", "FORMAT"], answer: 1, exp: "POST checks hardware components right after power-on and displays diagnostics if any failure occurs." },
+      { id: "m18", topic: "Basics, CPU & Numbers", q: "In electronics, pure silicon is doped with which impurities to manufacture ICs?", options: ["Iron, Cobalt, Nickel", "Boron, Phosphorous, Arsenic", "Copper, Zinc, Silver", "Sodium, Chlorine, Potassium"], answer: 1, exp: "IGNOU Unit 1 specifies silicon doped with boron, phosphorous, or arsenic to alter semiconductor conductivity." },
+
+      { id: "m19", topic: "Memory, I/O & Utilities", q: "Order these memories from FASTEST to SLOWEST access time:", options: ["Cache -> Registers -> RAM -> Magnetic Disk", "Registers -> Cache -> RAM -> Magnetic Disk", "RAM -> Cache -> Registers -> Magnetic Disk", "Registers -> RAM -> Cache -> Optical Disk"], answer: 1, exp: "Registers (0.5–2 ns) -> Cache (0.5–2.5 ns) -> RAM (50–70 ns) -> Magnetic Disk (5–20 ms)." },
+      { id: "m20", topic: "Memory, I/O & Utilities", q: "Why does Static RAM (SRAM) cost more and hold fewer bits per chip than DRAM?", options: ["It uses spinning platters", "Each SRAM bit requires a 6-transistor flip-flop rather than 1 transistor + capacitor", "It needs refreshing every millisecond", "It uses ultraviolet erasure"], answer: 1, exp: "SRAM uses 6 transistors per cell (no refresh needed, faster, ideal for Cache), whereas DRAM packs a tiny capacitor needing constant refresh." },
+      { id: "m21", topic: "Memory, I/O & Utilities", q: "Which ROM variant can be erased by exposure to ultraviolet (UV) light through a quartz window?", options: ["Mask ROM", "PROM", "EPROM", "EEPROM"], answer: 2, exp: "EPROM is erased using UV light; EEPROM is erased electrically." },
+      { id: "m22", topic: "Memory, I/O & Utilities", q: "A hard disk pack has 8 plates (both sides used), 2820 tracks per surface, 400 sectors per track, and 512 bytes per sector. What is its approximate capacity?", options: ["4.3 GB", "8.6 GB", "12.8 GB", "17.2 GB"], answer: 1, exp: "m = 2×8 = 16 surfaces. Capacity = 16 × 2820 × 400 × 512 = 9,240,576,000 bytes ≈ 8.6 GB (IGNOU B1U3 Solved Example 2)." },
+      { id: "m23", topic: "Memory, I/O & Utilities", q: "A 6-plate hard disk (m = 12 usable surfaces) has 5250 tracks, 256 sectors, 512 B/sector, and innermost track diameter 2.5 inches. What is its recording density?", options: ["8,348 bytes/inch", "16,697 bytes/inch", "32,768 bytes/inch", "131,072 bytes/inch"], answer: 1, exp: "Density = (s × p) / (π × d) = (256 × 512) / (3.14 × 2.5) = 131,072 / 7.85 ≈ 16,697 bytes/inch (IGNOU B1U3 Solved Example 1)." },
+      { id: "m24", topic: "Memory, I/O & Utilities", q: "A 3400-ft magnetic tape records at 900 bytes per inch (bpi). What is its total storage capacity?", options: ["3,060,000 bytes", "36,720,000 bytes", "3,672,000 bytes", "108,000,000 bytes"], answer: 1, exp: "Convert length to inches: 3400 × 12 = 40,800 inches. Capacity = 40,800 × 900 = 36,720,000 bytes (~35 MB)." },
+      { id: "m25", topic: "Memory, I/O & Utilities", q: "What does Seek Time equal in a fixed-head hard disk (one read/write head per track)?", options: ["10–15 ms", "Equal to Latency Time", "Zero (0 ms)", "Depends on RPM"], answer: 2, exp: "Seek Time is arm-positioning delay across tracks; when every track has its own fixed head, no radial movement is needed so Ts = 0." },
+      { id: "m26", topic: "Memory, I/O & Utilities", q: "Total Disk Access Time is the sum of:", options: ["Seek Time + Latency Time", "Compile Time + Link Time", "Cylinder Count × Track Count", "Rotational Speed + Track Density"], answer: 0, exp: "Access Time = Seek Time (arm moves to track) + Latency Time (disk rotates desired sector under head), typically 10–100 ms." },
+      { id: "m27", topic: "Memory, I/O & Utilities", q: "What is the standard 1X data transfer rate of a CD-ROM compared to a 1X DVD?", options: ["CD: 150 KB/s · DVD: 1.38 MB/s", "CD: 1.38 MB/s · DVD: 150 KB/s", "CD: 650 KB/s · DVD: 4.7 MB/s", "Both are 10 Mbps"], answer: 0, exp: "IGNOU B1U3: 1X CD-ROM speed is 150 KB/s; 1X DVD speed is 1.38 MB/s." },
+      { id: "m28", topic: "Memory, I/O & Utilities", q: "Which storage device is sealed, air-filtered, runs typically at 7200 rpm, and was originally nicknamed IBM '30-30'?", options: ["DVD-RAM", "WORM Disk", "Winchester Disk", "Blue-Ray Disk"], answer: 2, exp: "The Winchester Disk (30 MB fixed + 30 MB removable) is a sealed magnetic hard disk developed by IBM in Winchester, NY." },
+      { id: "m29", topic: "Memory, I/O & Utilities", q: "Which technology achieves roughly 3x the lifespan of LCD, emits no CRT flicker, and requires minimal warm-up?", options: ["Plasma", "LED Monitor", "Daisy-Wheel", "Dot-Matrix"], answer: 1, exp: "IGNOU B1U4 highlights LED monitors as having ~3x longer life than LCDs, low warm-up time, compact footprint, and flicker-free display." },
+      { id: "m30", topic: "Memory, I/O & Utilities", q: "Which device detects light directly from a CRT phosphor screen beam and therefore does NOT work on standard LCD monitors?", options: ["OMR Scanner", "Trackball", "Light Pen", "Graphics Tablet"], answer: 2, exp: "A Light Pen senses light timed to CRT electron-beam refresh cycles and does not function on LCD panels." },
+      { id: "m31", topic: "Memory, I/O & Utilities", q: "In banking, cheques are read using magnetic ink containing iron oxide printed in which special font?", options: ["ASCII-7", "E13B (MICR)", "UTF-16", "UPC-13"], answer: 1, exp: "MICR (Magnetic Ink Character Recognition) uses the E13B font supporting digits 0–9 plus 4 special symbols." },
+      { id: "m32", topic: "Memory, I/O & Utilities", q: "Which printer category can print multi-part carbon copies, and which non-impact printer uses 4 toners for color?", options: ["Laser / Inkjet", "Dot-Matrix (Impact) / Color Laser", "Inkjet / Daisy-Wheel", "Thermal / Line Printer"], answer: 1, exp: "Impact printers like Dot-Matrix physically strike paper so they produce carbon copies; Color Laser printers use 4 toners (costing 5–10x monochrome)." },
+      { id: "m33", topic: "Memory, I/O & Utilities", q: "Compare maximum attached devices on a USB hub/controller vs a SCSI bus.", options: ["USB: 7 · SCSI: 127", "USB: 127 · SCSI: 7 (daisy-chained)", "USB: 8 · SCSI: 1", "USB: 255 · SCSI: 16"], answer: 1, exp: "USB supports up to 127 Plug-and-Play devices; SCSI is a 32-bit fast port daisy-chaining up to 7 peripherals." },
+      { id: "m34", topic: "Memory, I/O & Utilities", q: "How many bits does a Parallel Port transmit simultaneously vs a Serial Port?", options: ["Parallel: 8 bits · Serial: 1 bit", "Parallel: 1 bit · Serial: 8 bits", "Parallel: 32 bits · Serial: 16 bits", "Both transmit 8 bits"], answer: 0, exp: "Parallel ports send 8 bits (1 byte) at once over short cables; Serial ports send 1 bit at a time reliably over longer distances." },
+      { id: "m35", topic: "Memory, I/O & Utilities", q: "In Windows CHKDSK, what is the difference between CHKDSK /f and CHKDSK /r?", options: ["/f formats the drive; /r deletes logs", "/f fixes file-system errors; /r also locates bad sectors and recovers readable data", "/f runs Defrag; /r runs System Restore", "There is no difference"], answer: 1, exp: "CHKDSK volume:/f repairs logical file-system errors quickly; volume:/r implies /f plus scanning physical sectors for bad sectors." },
+      { id: "m36", topic: "Memory, I/O & Utilities", q: "Which utility rearranges scattered file clusters into contiguous disk locations so the read/write head travels less?", options: ["System Restore", "Disk Defragmenter", "Data Compression", "Task Manager"], answer: 1, exp: "Disk Defragmenter puts non-contiguous fragments back into adjacent sectors, reducing head movement and boosting speed." },
+      { id: "m37", topic: "Memory, I/O & Utilities", q: "What will Windows System Restore roll back, and what will it leave untouched?", options: ["Deletes your photos and Documents; keeps corrupted .dll files", "Rolls back system files (.dll/.exe) & registry to a restore point; leaves personal files intact", "Fixes physical bad sectors on HDD", "Compresses all files to .zip"], answer: 1, exp: "System Restore restores OS system files and registry settings; it is NOT a personal-file backup tool." },
+      { id: "m38", topic: "Memory, I/O & Utilities", q: "Which file type normally achieves the HIGHEST compression ratio in .zip Data Compression?", options: ["Already compressed JPEG images", "Plain text documents", "MP3 audio tracks", "Encrypted ZIP archives"], answer: 1, exp: "IGNOU B1U5 notes plain text contains lots of repetition and compresses much more (e.g. 6.5 MB -> 2.5 MB) than pre-compressed graphics/video." },
+
+      { id: "m39", topic: "Software, OS & Cloud", q: "Which translator executes high-level source code statement by statement without producing a saved object file?", options: ["Compiler", "Assembler", "Interpreter", "Linker"], answer: 2, exp: "An Interpreter translates and executes line-by-line immediately (easy debugging, slower at runtime), leaving no standalone object code." },
+      { id: "m40", topic: "Software, OS & Cloud", q: "What is the specific role of a Linker in program preparation?", options: ["Checks syntax errors during typing", "Combines compiled object files and external library modules into a single executable", "Translates assembly mnemonics to binary", "Runs hardware POST diagnostics"], answer: 1, exp: "After compilation produces object modules, the Linker resolves external calls and merges library code into an executable program." },
+      { id: "m41", topic: "Software, OS & Cloud", q: "What are the 4 phases of Compilation listed in IGNOU Block 2 Unit 1?", options: ["Fetch, Decode, Execute, Store", "Lexical Analysis, Syntax Analysis, Semantic Analysis, Code Generation", "Analysis, Design, Implementation, Verification", "Edit, Link, Load, Run"], answer: 1, exp: "Compilers break translation into Lexical (tokens), Syntax (grammar), Semantic (meaning/types), and Code Generation phases." },
+      { id: "m42", topic: "Software, OS & Cloud", q: "Which Commercial Licensing model bills customers based on usage volume or monthly fees for browser-delivered software?", options: ["Traditional Perpetual License", "Rental Model (SaaS / PaaS)", "Open Source GPL", "Mask ROM License"], answer: 1, exp: "IGNOU B2U1 categorizes Commercial Licenses into Traditional, Transaction-based, Rental (SaaS/PaaS), and Technology Partnerships." },
+      { id: "m43", topic: "Software, OS & Cloud", q: "Which perverse software self-replicates automatically across network/email links WITHOUT requiring a host file or user click?", options: ["Virus", "Trojan Horse", "Worm", "Logic Bomb"], answer: 2, exp: "Worms (e.g. Sobig.D, Bugbear.B) travel independently and self-replicate over networks; Viruses attach to host programs/docs; Trojans do not self-replicate." },
+      { id: "m44", topic: "Software, OS & Cloud", q: "A program named 'saxophone.wav' appears harmless on the user's screen while silently opening a backdoor. This is a:", options: ["Worm", "Trojan Horse", "Time Bomb", "Rootkit"], answer: 1, exp: "IGNOU B2U1 uses saxophone.wav as the classic example of a Trojan Horse masquerading as a desirable file." },
+      { id: "m45", topic: "Software, OS & Cloud", q: "Which type of malware specifically hides active malicious processes from the OS Task Bar / monitoring tools?", options: ["Rootkit", "Adware", "Virus", "Macro"], answer: 0, exp: "Rootkits conceal their files/processes so administrators and OS Task Managers cannot spot them running." },
+      { id: "m46", topic: "Software, OS & Cloud", q: "An antivirus program executes suspicious unknown code inside a safe virtual environment to observe its actions. What technique is this?", options: ["Signature scanning", "File Emulation (Sandboxing)", "Heuristic-only lookup", "Defragmentation"], answer: 1, exp: "File Emulation runs the file inside a virtual CPU/sandbox to catch new malware before letting it touch the real OS." },
+      { id: "m47", topic: "Software, OS & Cloud", q: "Which of the following is a recognized drawback of Antivirus software in IGNOU Block 2 Unit 1?", options: ["Allows infinite RAM expansion", "System performance hit, false positives, and zero-day signature lag", "Replaces the need for a Compiler", "Erases BIOS ROM"], answer: 1, exp: "IGNOU notes AV drawbacks include performance slowdown, false positives blocking good files, lag against brand-new viruses, fake AV scams, and kernel-level crash risks." },
+      { id: "m48", topic: "Software, OS & Cloud", q: "Which statement is TRUE under the 6 Open Source Definition (OSD) criteria in Block 2 Unit 1?", options: ["License may ban commercial or medical fields", "License must NOT restrict other software distributed alongside it", "Source code is hidden except for government audits", "Derived works cannot be redistributed"], answer: 1, exp: "The 6 OSD criteria guarantee Free Redistribution, Source Code, Derived Works, No Field Discrimination, Not Product-Specific, and No Restriction on Other Software." },
+      { id: "m49", topic: "Software, OS & Cloud", q: "In Cloud Computing, Salesforce.com CRM running inside a web browser is an example of:", options: ["IaaS", "PaaS", "SaaS (Software as a Service)", "On-Premise License"], answer: 2, exp: "IGNOU Sec 1.3.1.4 contrasts On-Demand browser SaaS (Salesforce CRM) against traditional On-Premise software (Siebel, SAP)." },
+      { id: "m50", topic: "Software, OS & Cloud", q: "Which cloud service model gives developers managed OS, runtime, and database tools to build and deploy custom apps?", options: ["IaaS", "PaaS", "SaaS", "LAN"], answer: 1, exp: "PaaS provides the deployment platform (OS/middleware/runtime) without the developer buying physical servers; IaaS provides raw VM compute/storage." },
+      { id: "m51", topic: "Software, OS & Cloud", q: "Why are major banks and insurance firms sometimes cautious about shifting core records to public Cloud SaaS?", options: ["Lack of monitors", "Data privacy and security sensitivity over shared external infrastructure", "Inability to use IP addresses", "Cloud only runs FORTRAN"], answer: 1, exp: "IGNOU Sec 1.3.1.4 explicitly warns that data security/compliance in shared external clouds remains a barrier for banks and insurers." },
+      { id: "m52", topic: "Software, OS & Cloud", q: "What is the primary goal of a Multiprogramming OS vs a Time-Sharing OS?", options: ["Multiprogramming maximizes CPU utilization; Time-Sharing minimizes response time", "Multiprogramming minimizes response time; Time-Sharing eliminates RAM", "Both prevent user terminals", "Batch processing uses time-quanta"], answer: 0, exp: "IGNOU B2U2 Table 2.1: Multiprogramming focuses on maximizing CPU use (overlapping I/O & CPU via JCL); Time-Sharing uses short time quanta to minimize interactive response time." },
+      { id: "m53", topic: "Software, OS & Cloud", q: "In Block 2 Unit 2, what were Job Control Language (JCL) cards/directives used for in IBM OS/360?", options: ["Rendering Web HTML", "Giving processor directives for multiprogrammed batch jobs", "Formatting USB drives", "Filtering proxy traffic"], answer: 1, exp: "Multiprogramming jobs relied on JCL statements attached to the job deck to instruct the OS on execution and resources." },
+
+      { id: "m54", topic: "Networking & Web", q: "Which network topology requires a terminator resistor at both ends of a shared linear backbone cable?", options: ["Star", "Ring", "Bus", "Mesh"], answer: 2, exp: "A Bus topology uses terminators at both cable ends to absorb signals and prevent reflections." },
+      { id: "m55", topic: "Networking & Web", q: "Which topology passes a unidirectional control 'token' from station to station via active repeaters?", options: ["Bus", "Star", "Ring (IBM Token Ring / FDDI)", "Point-to-Point"], answer: 2, exp: "Ring topologies connect nodes in a closed loop where each active station regenerates and forwards a circular token." },
+      { id: "m56", topic: "Networking & Web", q: "What is the major trade-off of a Star topology compared to a Bus topology?", options: ["Zero fault isolation", "Uses more cable and fails if the central hub fails, but isolates individual cable breaks easily", "Cannot add new computers", "Works only via infrared"], answer: 1, exp: "Star isolates individual node faults easily around a central switch/hub, at the cost of extra cabling and central-node dependency." },
+      { id: "m57", topic: "Networking & Web", q: "Which device learns MAC addresses on each port and forwards frames ONLY to the intended destination port (recommended for 20+ LAN users)?", options: ["Hub", "Repeater", "Switch", "Modem"], answer: 2, exp: "Unlike a dumb Hub that broadcasts to all ports, a Switch filters and forwards frames only to the target port." },
+      { id: "m58", topic: "Networking & Web", q: "Which networking device connects completely different network architectures/protocols across all 7 OSI layers?", options: ["Repeater", "Hub", "Gateway", "Twisted Pair Cable"], answer: 2, exp: "A Gateway performs full protocol translation at higher/all OSI layers between dissimilar networks." },
+      { id: "m59", topic: "Networking & Web", q: "How many bits long is an IPv4 address vs an IPv6 address?", options: ["IPv4: 16 bits · IPv6: 64 bits", "IPv4: 32 bits · IPv6: 128 bits", "IPv4: 48 bits · IPv6: 96 bits", "IPv4: 64 bits · IPv6: 256 bits"], answer: 1, exp: "IPv4 uses 32 bits (4 dotted octets 0–255); IPv6 uses 128 bits (~3.4 × 10^38 addresses)." },
+      { id: "m60", topic: "Networking & Web", q: "Which of these IPv4 addresses belongs to a Private (non-Internet-routable) range?", options: ["8.8.8.8", "172.20.14.5", "192.170.1.1", "11.0.0.1"], answer: 1, exp: "Private IPv4 ranges are 10.0.0.0/8, 172.16.0.0–172.31.255.255, and 192.168.0.0/16. 172.20.14.5 lies inside 172.16–31." },
+      { id: "m61", topic: "Networking & Web", q: "In the URL 'http://www.ignou.ac.in:80/student/home.html', what is 'http' and what does ':80' represent?", options: ["Domain name & File size", "Protocol & Port number", "Subnet mask & IP octet", "Cookie & Proxy"], answer: 1, exp: "Syntax: protocol://FQDN[:port]/path. 'http' is the application protocol and ':80' is its default TCP port." },
+      { id: "m62", topic: "Networking & Web", q: "What is the fundamental function of DNS (Domain Name System)?", options: ["Encrypts passwords on hard drives", "Translates human-readable domain names into numeric IP addresses", "Stops email spam automatically", "Compresses HTML graphics"], answer: 1, exp: "DNS (created 1983 at Univ. of Wisconsin) is a hierarchical distributed DB mapping names like ignou.ac.in to IPv4/IPv6 addresses." },
+      { id: "m63", topic: "Networking & Web", q: "Which OSI layer handles data encryption, character-set translation, and compression?", options: ["Session Layer (5)", "Presentation Layer (6)", "Network Layer (3)", "Data-Link Layer (2)"], answer: 1, exp: "Layer 6 (Presentation) acts as translator/formatter: encryption, compression, and encoding." },
+      { id: "m64", topic: "Networking & Web", q: "Identify the exact Data Unit at OSI Layer 2 (Data-Link), Layer 3 (Network), and Layer 4 (Transport):", options: ["Bits / Frames / Packets", "Frames / Packets / Segments", "Segments / Bits / Frames", "Packets / Frames / Bytes"], answer: 1, exp: "Physical = Bits, Data-Link = Frames (MAC), Network = Packets (IP), Transport = Segments (TCP/UDP)." },
+      { id: "m65", topic: "Networking & Web", q: "Which TCP/IP layer combines the functions of OSI Layer 5 (Session), Layer 6 (Presentation), and Layer 7 (Application)?", options: ["Internet Layer", "Host-to-Host Network Layer", "Application Layer", "Transport Layer"], answer: 2, exp: "The 4-layer TCP/IP model merges OSI Layers 5–7 into Application and Layers 1–2 into Host-to-Host Network." },
+      { id: "m66", topic: "Networking & Web", q: "How does a Proxy Server (default port 8080) speed up office web browsing when User Y requests a page User X already opened?", options: ["Deletes cookies on both PCs", "Serves the locally cached copy instead of re-fetching it across the external Internet", "Switches from IPv4 to Optical Fiber", "Disables DNS"], answer: 1, exp: "IGNOU B1U5 Sec 5.6.3 explains how proxy caching satisfies subsequent requests locally, saving bandwidth and latency." },
+      { id: "m67", topic: "Networking & Web", q: "Which statement about Browser Cookies is FALSE?", options: ["They are small plain-text strings stored by browsers for web servers", "They remember shopping carts and session states across stateless HTTP requests", "They can execute inside the OS like a Worm to infect EXE files", "They create privacy concerns on shared public computers"], answer: 2, exp: "IGNOU B3U2 stresses cookies are passive text files—they are NOT programs and cannot act as viruses or scan your HDD." },
+      { id: "m68", topic: "Networking & Web", q: "Who invented the first Wiki ('WikiWikiWeb') in 1995, and what wiki engine runs IGNOU's Vedyadhara?", options: ["Tim Berners-Lee / Apache", "Ward Cunningham / MediaWiki", "Ray Tomlinson / UNIX", "Martin Dougiamas / Moodle"], answer: 1, exp: "Ward Cunningham invented WikiWikiWeb in 1995; MediaWiki powers Wikipedia and IGNOU's Vedyadhara portal." },
+      { id: "m69", topic: "Networking & Web", q: "What is the correct order of the 4 phases of E-Learning Content Development in Block 3 Unit 3?", options: ["Design -> Coding -> Marketing -> Login", "Analysis -> Design (Storyboard) -> Implementation -> Verification", "Fetch -> Decode -> Execute -> Store", "Testing -> Analysis -> Deployment -> Planning"], answer: 1, exp: "IGNOU B3U3 specifies: Analysis -> Design (Storyboard) -> Implementation -> Verification." },
+      { id: "m70", topic: "Networking & Web", q: "What is MOODLE in E-Learning?", options: ["A fiber-optic cable connector", "A free open-source Learning Management System (LMS/CMS)", "A malware scanner", "A symmetric encryption cipher"], answer: 1, exp: "MOODLE stands for Modular Object-Oriented Dynamic Learning Environment, a widely used open-source LMS/CMS." }
+    ];
+
+    /* 45 Fill in the Blanks across all 30 exam topics */
+    const FIBS = [
+      { id: "f1", topic: "Basics, CPU & Numbers", q: "Decimal 255 equals ______ in hexadecimal.", answers: ["ff", "0xff", "ff16"], exp: "255 = 15×16 + 15 = FF in hexadecimal (and 11111111 in binary)." },
+      { id: "f2", topic: "Basics, CPU & Numbers", q: "Every octal digit maps to a group of ______ binary bits.", answers: ["3", "three"], exp: "Since 2^3 = 8, each octal digit represents 3 binary bits." },
+      { id: "f3", topic: "Basics, CPU & Numbers", q: "The First Generation computer ______ used 18,000 vacuum tubes and weighed 30 tons.", answers: ["eniac"], exp: "ENIAC (Electronic Numerical Integrator and Computer) was built by Eckert & Mauchly." },
+      { id: "f4", topic: "Basics, CPU & Numbers", q: "Third Generation computers (1964–1971) replaced discrete transistors with silicon ______.", answers: ["integrated circuits", "integrated circuit", "ics", "ic"], exp: "Integrated Circuits (ICs) miniaturized components onto tiny silicon chips." },
+      { id: "f5", topic: "Basics, CPU & Numbers", q: "In 1971, the Intel ______ became the first single-chip microprocessor.", answers: ["4004", "intel 4004"], exp: "Intel 4004 launched the Fourth Generation (Microprocessor era)." },
+      { id: "f6", topic: "Basics, CPU & Numbers", q: "Charles Babbage's Analytical Engine separated memory (called the 'Store') from the processor (called the '______').", answers: ["mill"], exp: "Babbage named the memory unit Store and the calculating processor Mill." },
+      { id: "f7", topic: "Basics, CPU & Numbers", q: "Standard ASCII uses ______ bits (without parity) to encode 128 characters.", answers: ["7", "seven"], exp: "7 bits provide 2^7 = 128 distinct character codes." },
+      { id: "f8", topic: "Basics, CPU & Numbers", q: "A machine instruction has two main parts: an ______ (operation) and Operands.", answers: ["opcode", "operation code"], exp: "Opcode specifies the operation; Operands specify the data or memory addresses." },
+      { id: "f9", topic: "Basics, CPU & Numbers", q: "Within the Von Neumann ALU sits a special holding register called the ______.", answers: ["accumulator", "ac"], exp: "The Accumulator holds operands and intermediate arithmetic/logic results." },
+      { id: "f10", topic: "Basics, CPU & Numbers", q: "A ______ computer combines analog measuring with digital logical control.", answers: ["hybrid"], exp: "Hybrid computers integrate analog and digital units via converters." },
+      { id: "f11", topic: "Basics, CPU & Numbers", q: "On power-up, BIOS runs ______ to test system hardware before booting the OS.", answers: ["post", "power on self test"], exp: "POST stands for Power On Self Test." },
+
+      { id: "f12", topic: "Memory, I/O & Utilities", q: "______ memory sits between CPU registers and main RAM, offering 0.5–2.5 ns access time.", answers: ["cache"], exp: "Cache uses fast SRAM and makes up ~2–3% of main memory capacity." },
+      { id: "f13", topic: "Memory, I/O & Utilities", q: "Unlike SRAM, ______ RAM stores bits in capacitors and must be refreshed every few milliseconds.", answers: ["dynamic", "dram"], exp: "DRAM (Dynamic RAM) requires periodic refreshing to retain data." },
+      { id: "f14", topic: "Memory, I/O & Utilities", q: "For a disk pack with n plates (both sides usable), the number of recording surfaces m equals ______.", answers: ["2n", "2*n"], exp: "Capacity formula uses m = 2n recording surfaces: Capacity = m × t × p × s bytes." },
+      { id: "f15", topic: "Memory, I/O & Utilities", q: "Hard Disk Access Time equals Seek Time plus ______ Time.", answers: ["latency", "rotational latency", "rotational delay"], exp: "Access Time = Seek Time (track seek) + Latency Time (sector rotation)." },
+      { id: "f16", topic: "Memory, I/O & Utilities", q: "A stack of matching tracks at the same radius across all platter surfaces is called a ______.", answers: ["cylinder"], exp: "All heads move together, so all tracks in a Cylinder can be read without further seek movement." },
+      { id: "f17", topic: "Memory, I/O & Utilities", q: "Write Once Read Many optical disks are abbreviated as ______.", answers: ["worm", "cd r", "cd-r"], exp: "WORM (Write Once Read Many / CD-R) permanently burns data pits once for archival reading." },
+      { id: "f18", topic: "Memory, I/O & Utilities", q: "A sealed, air-filtered magnetic hard disk operating around 7200 rpm is called a ______ Disk.", answers: ["winchester"], exp: "Developed by IBM in Winchester, NY (model 30-30)." },
+      { id: "f19", topic: "Memory, I/O & Utilities", q: "Banking cheques are read magnetically using the special ______ font under MICR.", answers: ["e13b"], exp: "MICR uses E13B magnetic-ink characters (0–9 plus 4 symbols)." },
+      { id: "f20", topic: "Memory, I/O & Utilities", q: "Among printers, a ______ printer uses photosensitive drums, toner powder, and a fuser for page-at-a-time printing.", answers: ["laser", "laser printer", "page"], exp: "Laser printers print entire pages at high speed (10–200 ppm)." },
+      { id: "f21", topic: "Memory, I/O & Utilities", q: "A ______ port can daisy-chain up to 7 high-speed peripherals while transferring 32 bits at a time.", answers: ["scsi"], exp: "SCSI (Small Computer System Interface) supports up to 7 devices on one controller." },
+      { id: "f22", topic: "Memory, I/O & Utilities", q: "A USB port supports Plug-and-Play connections for up to ______ devices.", answers: ["127"], exp: "One USB host controller can address up to 127 peripheral devices." },
+      { id: "f23", topic: "Memory, I/O & Utilities", q: "Run the command ______ C: /r to check disk errors, locate bad sectors, and recover readable data.", answers: ["chkdsk"], exp: "CHKDSK (/f fixes logical errors; /r scans and recovers bad sectors)." },
+      { id: "f24", topic: "Memory, I/O & Utilities", q: "The Windows ______ utility consolidates fragmented files into contiguous clusters.", answers: ["disk defragmenter", "defragmenter", "defrag"], exp: "Disk Defragmenter minimizes disk arm travel and improves I/O throughput." },
+
+      { id: "f25", topic: "Software, OS & Cloud", q: "A ______ merges compiled object files and external library routines into an executable program.", answers: ["linker", "link editor"], exp: "Compilers produce object modules; the Linker combines them into a runnable executable." },
+      { id: "f26", topic: "Software, OS & Cloud", q: "Unlike a Compiler, an ______ translates and executes a high-level program line by line.", answers: ["interpreter"], exp: "Interpreters simplify debugging because they report errors immediately on the failing line." },
+      { id: "f27", topic: "Software, OS & Cloud", q: "A ______ is malware disguised as an attractive benign file (such as saxophone.wav) that does not self-replicate.", answers: ["trojan", "trojan horse"], exp: "Trojan Horses trick the user into opening them manually rather than self-replicating." },
+      { id: "f28", topic: "Software, OS & Cloud", q: "Antivirus software checks unknown suspicious files safely in a virtual environment using a technique called ______.", answers: ["file emulation", "emulation", "sandboxing"], exp: "IGNOU lists three AV techniques: Signature-based, Heuristic-based, and File Emulation." },
+      { id: "f29", topic: "Software, OS & Cloud", q: "In the popular open-source web stack LAMP, 'A' stands for the ______ HTTP Server.", answers: ["apache"], exp: "LAMP = Linux + Apache + MySQL + PHP/Perl/Python." },
+      { id: "f30", topic: "Software, OS & Cloud", q: "Under ______ compliance, an open-source license must not discriminate against fields of endeavor or restrict other bundled software.", answers: ["osd", "open source definition", "osi"], exp: "OSD (maintained by OSI) defines Open Source compliance." },
+      { id: "f31", topic: "Software, OS & Cloud", q: "Browser-delivered 'On-Demand' cloud applications like Salesforce CRM belong to the ______ service model.", answers: ["saas", "software as a service"], exp: "SaaS delivers complete managed applications directly via a web browser." },
+      { id: "f32", topic: "Software, OS & Cloud", q: "Cloud Computing's four IGNOU features are Infrastructure sharing, Scalability, Self-service, and ______.", answers: ["pay per use", "pay-per-use"], exp: "Users only pay metered utility costs for resources actually consumed." },
+      { id: "f33", topic: "Software, OS & Cloud", q: "Multiprogramming maximizes CPU use, whereas ______ Operating Systems minimize interactive response time.", answers: ["time sharing", "time-sharing", "timesharing"], exp: "Time-Sharing allocates brief time quanta to interactive users on terminals." },
+      { id: "f34", topic: "Software, OS & Cloud", q: "IBM OS/360 multiprogrammed jobs used ______ statements to pass execution directives to the processor.", answers: ["jcl", "job control language"], exp: "Job Control Language (JCL) replaced manual operator console commands for batched jobs." },
+
+      { id: "f35", topic: "Networking & Web", q: "In a ______ topology, a single backbone coaxial cable connects nodes and needs terminators at both ends.", answers: ["bus"], exp: "Bus topology attaches nodes passively along a terminated common cable." },
+      { id: "f36", topic: "Networking & Web", q: "A ______ connects networks at OSI Layer 3 and selects the optimal path using IP addresses.", answers: ["router"], exp: "Routers determine paths across interconnected networks; Switches operate inside LANs at Layer 2." },
+      { id: "f37", topic: "Networking & Web", q: "A ______ operates as a full protocol converter across up to all 7 OSI layers.", answers: ["gateway"], exp: "Gateways bridge incompatible network protocols at upper layers." },
+      { id: "f38", topic: "Networking & Web", q: "An IPv4 address is ______ bits long, written as four decimal octets separated by dots.", answers: ["32", "thirty two", "thirty-two"], exp: "32 bits = 4 bytes (octets ranging 0–255)." },
+      { id: "f39", topic: "Networking & Web", q: "In IPv4, the ______ splits an address into its Network ID and Host/Device ID.", answers: ["subnet mask", "netmask"], exp: "Bitwise AND of IP and Subnet Mask yields the Network ID." },
+      { id: "f40", topic: "Networking & Web", q: "URL stands for ______ Resource Locator.", answers: ["uniform"], exp: "Uniform Resource Locator specifies protocol, FQDN, optional port, and path." },
+      { id: "f41", topic: "Networking & Web", q: "The ______ System translates human-friendly domain names like ignou.ac.in into IP addresses.", answers: ["dns", "domain name", "domain name system"], exp: "DNS (1983) uses a hierarchical distributed lookup database." },
+      { id: "f42", topic: "Networking & Web", q: "In the OSI model, the ______ layer manages logical-to-physical IP routing of packets.", answers: ["network", "layer 3"], exp: "OSI Layer 3 (Network Layer) handles packet routing." },
+      { id: "f43", topic: "Networking & Web", q: "The default port commonly configured on Internet Explorer for a caching ______ Server is 8080.", answers: ["proxy"], exp: "IGNOU B1U5 Sec 5.6.3 notes IE proxy port 8080 for caching and filtering." },
+      { id: "f44", topic: "Networking & Web", q: "IGNOU's collaborative open educational wiki portal is named ______.", answers: ["vedyadhara"], exp: "Vedyadhara (vedyadhara.ignou.ac.in/wiki) runs on MediaWiki." },
+      { id: "f45", topic: "Networking & Web", q: "The open-source LMS/CMS widely used in E-Learning whose acronym starts with Modular Object-Oriented is ______.", answers: ["moodle"], exp: "MOODLE = Modular Object-Oriented Dynamic Learning Environment." }
+    ];
+
+    /* 45 True / False statements across all 30 topics */
+    const TRUE_FALSE = [
+      { id: "tf1", topic: "Basics, CPU & Numbers", q: "In octal, only digits 0 through 7 are valid.", answer: true, exp: "True. Base-r number systems allow digits 0 to (r−1), so base 8 uses 0..7." },
+      { id: "tf2", topic: "Basics, CPU & Numbers", q: "Decimal 37.25 equals 100101.01 in binary.", answer: true, exp: "True. 37 = 32+4+1 = 100101; 0.25 = 1/4 = .01." },
+      { id: "tf3", topic: "Basics, CPU & Numbers", q: "A Hardwired Control Unit is easier to update and modify than a Microprogrammed Control Unit.", answer: false, exp: "False. Hardwired CU is fixed logic (fast, hard to change); Microprogrammed CU stores microcode in PROM so it is easier to update." },
+      { id: "tf4", topic: "Basics, CPU & Numbers", q: "ASCII is large enough to represent over 100,000 characters across 90 world scripts.", answer: false, exp: "False. ASCII holds only 128 characters; Unicode encodes >107,000 characters across 90+ scripts." },
+      { id: "tf5", topic: "Basics, CPU & Numbers", q: "ENIAC implemented Von Neumann's stored-program concept before EDVAC existed.", answer: false, exp: "False. ENIAC was programmed via switches and cables; EDVAC was designed by Von Neumann using stored memory." },
+      { id: "tf6", topic: "Basics, CPU & Numbers", q: "Third Generation computers evolved from Small Scale Integration (SSI, ~10 components) to Medium Scale Integration (MSI, up to 100).", answer: true, exp: "True. SSI to MSI marked the IC era before 4th-gen LSI/VLSI microprocessors." },
+      { id: "tf7", topic: "Basics, CPU & Numbers", q: "Modern CPUs improve speed solely by making single-core clocks hotter, without on-chip cache or multiple cores.", answer: false, exp: "False. IGNOU B1U2 highlights two key trends: large on-chip cache memory and multi-core CPU architectures." },
+      { id: "tf8", topic: "Basics, CPU & Numbers", q: "Hybrid computers use analog-to-digital and digital-to-analog converters to combine measurement with logical control.", answer: true, exp: "True. Section 1.4.2 explains converters linking analog and digital subsystems." },
+      { id: "tf9", topic: "Basics, CPU & Numbers", q: "Charles Babbage's Difference Engine used only arithmetical addition via finite differences.", answer: true, exp: "True. It avoided mechanical multiplication/division by using finite differences." },
+      { id: "tf10", topic: "Basics, CPU & Numbers", q: "Even AI software on computers cannot think completely independently of human-written instructions.", answer: true, exp: "True. Section 1.8 (Thinking) notes AI depends on instruction sets written by humans." },
+      { id: "tf11", topic: "Basics, CPU & Numbers", q: "During PC startup, the Address Bus sends electric power from the PSU to the CPU.", answer: false, exp: "False. The PSU supplies DC power; the Address Bus carries memory/port addresses." },
+
+      { id: "tf12", topic: "Memory, I/O & Utilities", q: "Cache memory typically makes up 2–3% of main memory capacity and uses fast SRAM.", answer: true, exp: "True. Cache holds critical active blocks at 0.5–2.5 ns latency." },
+      { id: "tf13", topic: "Memory, I/O & Utilities", q: "ROM (Read-Only Memory) is volatile and loses its firmware when the computer is switched off.", answer: false, exp: "False. ROM is non-volatile and permanently keeps bootstrap/POST code without power." },
+      { id: "tf14", topic: "Memory, I/O & Utilities", q: "In a hard disk, Seek Time is generally much shorter than Cache access time.", answer: false, exp: "False. Seek Time averages 10–15 ms (millions of nanoseconds), far slower than 0.5–2.5 ns cache." },
+      { id: "tf15", topic: "Memory, I/O & Utilities", q: "Recording density (bytes/inch) is highest on the innermost track and lowest on the outermost track when each track holds the same bytes (s × p).", answer: true, exp: "True. Since circumference π·d is smallest at the innermost diameter d, (s × p)/(π · d) is highest there." },
+      { id: "tf16", topic: "Memory, I/O & Utilities", q: "Magnetic tapes provide direct random access faster than SSDs or RAM.", answer: false, exp: "False. Magnetic tape is strictly sequential access, mainly used for archival backups." },
+      { id: "tf17", topic: "Memory, I/O & Utilities", q: "DVDs store 4.7 GB or more on the same 12 cm disc diameter as a CD because they use a shorter-wavelength laser and tighter pits.", answer: true, exp: "True. Shorter laser wavelength allows smaller pits and closer track spacing." },
+      { id: "tf18", topic: "Memory, I/O & Utilities", q: "Optical disks suffer frequent head crashes because the laser lens touches the disc surface.", answer: false, exp: "False. Reading is non-contact by laser light, avoiding head crashes and giving 15–20 year longevity." },
+      { id: "tf19", topic: "Memory, I/O & Utilities", q: "A Light Pen works reliably on both traditional CRT monitors and modern flat LCD panels.", answer: false, exp: "False. Light Pens depend on CRT electron-beam scanning and do NOT work on LCD screens." },
+      { id: "tf20", topic: "Memory, I/O & Utilities", q: "Inkjet printers are impact printers because ink droplets hit the paper.", answer: false, exp: "False. Non-impact means no mechanical hammer strikes a ribbon against paper; Inkjet and Laser are non-impact." },
+      { id: "tf21", topic: "Memory, I/O & Utilities", q: "SCSI ports transfer 32 bits at a time, whereas Serial ports transfer 1 bit at a time.", answer: true, exp: "True. SCSI is a fast 32-bit daisy-chain interface (up to 7 devices)." },
+      { id: "tf22", topic: "Memory, I/O & Utilities", q: "Deleting a file from a USB pen drive or pressing Shift + Delete skips the Windows Recycle Bin.", answer: true, exp: "True. IGNOU B1U5 warns Shift + Delete and removable-drive deletions bypass Recycle Bin." },
+      { id: "tf23", topic: "Memory, I/O & Utilities", q: "Windows System Restore automatically backs up all your personal Word documents and photos.", answer: false, exp: "False. System Restore only reverts system files (.dll/.exe) and registry keys." },
+      { id: "tf24", topic: "Memory, I/O & Utilities", q: "Disk Defragmenter speeds up file access by placing scattered fragments into contiguous disk clusters.", answer: true, exp: "True. Contiguous layout minimizes read/write head seeking." },
+
+      { id: "tf25", topic: "Software, OS & Cloud", q: "Software was originally bundled free with hardware until major vendors unbundled it in the late 1960s/early 1970s.", answer: true, exp: "True. Unbundling gave rise to commercial software licensing and copyrights." },
+      { id: "tf26", topic: "Software, OS & Cloud", q: "A Perpetual software license expires automatically after 30 days unless renewed.", answer: false, exp: "False. Perpetual licenses grant indefinite right to use the purchased version; Subscription licenses expire unless renewed." },
+      { id: "tf27", topic: "Software, OS & Cloud", q: "Computer Worms require a user to open an infected Word document before they can replicate.", answer: false, exp: "False. Worms spread autonomously across networks/emails without attaching to a host file." },
+      { id: "tf28", topic: "Software, OS & Cloud", q: "A Logic Bomb or Time Bomb does not replicate itself; it waits for a specific date or condition to trigger damage.", answer: true, exp: "True. Example: activating only on Friday the 13th or after an employee leaves." },
+      { id: "tf29", topic: "Software, OS & Cloud", q: "Signature-based antivirus scanning alone instantly catches brand-new 'zero-day' viruses before updates arrive.", answer: false, exp: "False. Signature scanners only detect known threats; new viruses require signature updates, heuristics, or emulation." },
+      { id: "tf30", topic: "Software, OS & Cloud", q: "Open Source Software cannot be used inside a company's commercial project under OSD compliance.", answer: false, exp: "False. OSD expressly prohibits discrimination against persons, groups, or commercial fields of endeavor." },
+      { id: "tf31", topic: "Software, OS & Cloud", q: "IaaS (Infrastructure as a Service) supplies raw virtualized compute/storage while SaaS delivers full apps in a browser.", answer: true, exp: "True. IaaS = infrastructure, PaaS = dev platform, SaaS = On-Demand end-user software." },
+      { id: "tf32", topic: "Software, OS & Cloud", q: "Cloud Computing eliminates the need for an Internet connection when accessing browser SaaS apps.", answer: false, exp: "False. SaaS/PaaS run remotely over the Internet through a thin browser client." },
+      { id: "tf33", topic: "Software, OS & Cloud", q: "A Linker runs before the Compiler converts source code into object files.", answer: false, exp: "False. The Compiler builds object modules first; then the Linker combines them with libraries." },
+      { id: "tf34", topic: "Software, OS & Cloud", q: "In Time-Sharing systems, users interact via terminals and the OS switches CPU bursts quickly using time quanta.", answer: true, exp: "True. Rapid quantum switching keeps interactive response times low for many simultaneous users." },
+
+      { id: "tf35", topic: "Networking & Web", q: "In a Ring topology, a single cable break or dead active station can halt communication unless dual rings/bypass exist.", answer: true, exp: "True. Basic unidirectional rings pass data around the loop sequentially, making fault troubleshooting tricky." },
+      { id: "tf36", topic: "Networking & Web", q: "A Hub is more intelligent than a Switch because hubs inspect IP headers and avoid collisions.", answer: false, exp: "False. A Hub is the least intelligent device (broadcasts blindly on Layer 1); Switches filter by MAC on Layer 2." },
+      { id: "tf37", topic: "Networking & Web", q: "A Modem converts outgoing digital computer bits into analog signals (modulation) and incoming analog signals back to digital (demodulation).", answer: true, exp: "True. That is why its name comes from MOdulator-DEModulator." },
+      { id: "tf38", topic: "Networking & Web", q: "Optical fiber carries electrical pulses, making it highly vulnerable to electromagnetic interference (EMI).", answer: false, exp: "False. Optical fiber carries light pulses via total internal reflection, making it immune to EMI and able to run ~50 km without repeaters." },
+      { id: "tf39", topic: "Networking & Web", q: "An IPv4 octet can take decimal values from 0 up to 512.", answer: false, exp: "False. Each octet is 8 bits (2^8 = 256 states), so valid values are 0 to 255 only." },
+      { id: "tf40", topic: "Networking & Web", q: "IPv4 provides 32-bit addresses (~4.3 billion), whereas IPv6 uses 128-bit addresses.", answer: true, exp: "True. IPv6 expands capacity massively (~3.4 × 10^38 addresses)." },
+      { id: "tf41", topic: "Networking & Web", q: "A URL identifies a human-readable protocol + host + resource path, while DNS resolves its domain part into an IP address.", answer: true, exp: "True. Browsers ask DNS to convert the FQDN inside a URL into the server's IP." },
+      { id: "tf42", topic: "Networking & Web", q: "TCP is connectionless and unreliable like UDP, whereas IP provides reliable ordered packet delivery.", answer: false, exp: "False. TCP provides reliable, ordered connection-oriented delivery; UDP is connectionless; IP handles best-effort routing." },
+      { id: "tf43", topic: "Networking & Web", q: "Cookies can inspect arbitrary folders on your hard disk and install malware automatically.", answer: false, exp: "False. Cookies are simple text tokens managed by the browser, not executable code." },
+      { id: "tf44", topic: "Networking & Web", q: "On a Wiki page, every revision is typically logged in a history tab along with a community Discussion page.", answer: true, exp: "True. Revision history + discussion + collaborative editing are core Wiki traits." },
+      { id: "tf45", topic: "Networking & Web", q: "MOODLE stands for Modular Object-Oriented Dynamic Learning Environment.", answer: true, exp: "True. It is a major open-source LMS/CMS covered in IGNOU Block 3 Unit 3." }
+    ];
+
+    /* 30 Written Exam Q&As matching all 30 high-priority IGNOU BCS-111 checklist topics */
+    const WRITTEN_QA = [
+      {
+        id: "qa1",
+        topic: "Basics, CPU & Numbers",
+        marks: "10 Marks (Compulsory Q1)",
+        q: "1. Number Systems: Explain Decimal, Binary, Octal, and Hexadecimal systems and solve conversions (including fractional numbers).",
+        a: `<p>Every positional number system of base (radix) <strong>r</strong> uses digits <strong>0 to (r−1)</strong>: Decimal (base 10: 0–9), Binary (base 2: 0–1), Octal (base 8: 0–7), and Hexadecimal (base 16: 0–9, A–F).</p><ul><li><strong>Decimal → Base r:</strong> Divide the <strong>integer part</strong> repeatedly by r (read remainders bottom-to-top). Multiply the <strong>fractional part</strong> repeatedly by r (take integer carries top-to-bottom).</li><li><strong>Base r → Decimal:</strong> Multiply each digit by its positional weight r^i (positive powers left of point, negative powers right) and sum.</li><li><strong>Binary ↔ Octal / Hex Shortcut:</strong> Group binary bits from the radix point outward in <strong>3s for Octal</strong> (2^3 = 8) and <strong>4s for Hexadecimal</strong> (2^4 = 16).</li></ul><p><strong>Solved Examples (IGNOU B1U2):</strong></p><ul><li><strong>(41.6875)<sub>10</sub> → Binary:</strong> 41 ÷ 2 gives remainders 1,0,0,1,0,1 (bottom-up = 101001). Fraction: 0.6875×2 = <strong>1</strong>.375; 0.375×2 = <strong>0</strong>.75; 0.75×2 = <strong>1</strong>.5; 0.5×2 = <strong>1</strong>.0 → <strong>(101001.1011)<sub>2</sub></strong>.</li><li><strong>(2D5)<sub>16</sub> → Binary:</strong> 2=0010, D(13)=1101, 5=0101 → <strong>(001011010101)<sub>2</sub></strong>.</li><li><strong>(10100110101111)<sub>2</sub> → Hex:</strong> Pad left to 16 bits: 0010 | 1001 | 1010 | 1111 → <strong>(29AF)<sub>16</sub></strong>.</li><li><strong>(726)<sub>8</sub> → Decimal &amp; Hex:</strong> 7×64 + 2×8 + 6 = <strong>470<sub>10</sub></strong>. Binary 111 010 110 → 0001 1101 0110 = <strong>1D6<sub>16</sub></strong>.</li></ul>`
+      },
+      {
+        id: "qa2",
+        topic: "Basics, CPU & Numbers",
+        marks: "10 Marks",
+        q: "2. Five Generations of Computers: Explain each generation with switching technology, size/speed changes, OS, languages, and examples.",
+        a: `<p>Computer generations are classified primarily by their core <strong>switching circuit technology</strong>:</p><ol><li><strong>First Generation (1940–1956) — Vacuum Tubes:</strong> Room-sized, slowest, unreliable, huge heat (needed AC). Language: Machine (0/1); OS: None. Examples: <strong>ENIAC</strong> (18,000 tubes, 30 tons, 150–200 kW), <strong>EDVAC, UNIVAC-1 (1952)</strong>.</li><li><strong>Second Generation (1956–1963) — Transistors:</strong> Bell Labs transistors (1947) + magnetic core memory; smaller, cheaper, lower heat. Language: Assembly (+ early <strong>FORTRAN 1956, ALGOL 1958, COBOL 1959</strong>); OS: None. Examples: <strong>PDP-8, IBM 1400/1620/7090, CDC 3600</strong>.</li><li><strong>Third Generation (1964–1971) — Integrated Circuits (ICs):</strong> Thin silicon chips (doped with boron/phosphorous/arsenic; SSI ~10 → MSI ≤100 devices) + solid-state RAM; microsecond/nanosecond speed, minicomputers &amp; <strong>Operating Systems</strong> appeared. Language: High Level (<strong>BASIC</strong>). Examples: <strong>NCR 395, B6500, IBM 360/370</strong>.</li><li><strong>Fourth Generation (1971–Present) — Microprocessors:</strong> LSI → VLSI placed full CPU on a single chip (<strong>Intel 4004, 1971</strong>); enabled PCs, virtual memory, time-sharing, and networks. Examples: <strong>Apple II, Altair 8800</strong>.</li><li><strong>Fifth Generation (Present &amp; Beyond) — Artificial Intelligence:</strong> Ultra-fast parallel machines (hundreds of CPUs), neural nets, voice/NLP; AI languages: <strong>LISP &amp; Prolog</strong>.</li></ol>`
+      },
+      {
+        id: "qa3",
+        topic: "Basics, CPU & Numbers",
+        marks: "8 Marks",
+        q: "3. Von Neumann Architecture: Draw and explain the Von Neumann Architecture and the Stored Program Concept.",
+        a: `<p>Proposed by <strong>John Von Neumann</strong>, this architecture is the blueprint for almost all digital computers. Its foundation is the <strong>Stored Program Concept</strong>: <strong>both program instructions and data live together in the same Memory</strong>, instead of fixed external wiring.</p><div class="qa-diagram"><div class="dg-row"><span class="dg-box" style="width:100%;max-width:290px;">Main Memory <span class="dg-sub">(Stores Instructions + Data)</span></span></div><div class="dg-arrow">↕</div><div class="dg-row"><span class="dg-box">Control Unit <span class="dg-sub">(CU)</span></span><span class="dg-arrow">↔</span><span class="dg-box">ALU <span class="dg-sub">(Accumulator)</span></span></div><div class="dg-row"><span class="dg-box">Input Unit</span><span class="dg-arrow">→</span><span class="dg-sub">CPU (CU + ALU)</span><span class="dg-arrow">→</span><span class="dg-box">Output Unit</span></div></div><ul><li><strong>Memory:</strong> Holds binary instructions and data in addressed cells.</li><li><strong>Control Unit (CU):</strong> Fetches instructions sequentially from Memory, decodes them, and issues timing/control signals.</li><li><strong>Arithmetic Logic Unit (ALU):</strong> Performs math (+, −, ×, ÷) and logic/comparisons using the <strong>Accumulator</strong> register.</li><li><strong>Input &amp; Output Units:</strong> Accept external data/programs and deliver processed results.</li></ul>`
+      },
+      {
+        id: "qa4",
+        topic: "Basics, CPU & Numbers",
+        marks: "8 Marks",
+        q: "4. CPU Structure: Describe the components of the CPU (ALU, CU, Registers), System Bus, Hardwired vs Microprogrammed CU, and Instruction Cycle.",
+        a: `<p>The <strong>Central Processing Unit (CPU)</strong> executes stored instructions via three internal components linked by the <strong>System Bus</strong>:</p><div class="qa-diagram"><div class="dg-row"><span class="dg-box">Registers <span class="dg-sub">(User / Control &amp; Status)</span></span><span class="dg-arrow">↔</span><span class="dg-box">ALU <span class="dg-sub">(Math &amp; Logic)</span></span></div><div class="dg-row"><span class="dg-box" style="width:100%;max-width:300px;">Control Unit <span class="dg-sub">(Hardwired / PLA / Microprogrammed PROM)</span></span></div><div class="dg-arrow">↕ <span class="dg-sub">System Bus: Address · Data · Control</span></div></div><ul><li><strong>ALU:</strong> Executes arithmetic and logical ops; outputs go to registers/memory and set status flags.</li><li><strong>Registers:</strong> Ultra-fast local CPU memory (0.5–2 ns): <em>User-visible</em> (general/accumulator) and <em>Control &amp; Status</em> (PC, IR, flags).</li><li><strong>Control Unit (CU):</strong> Orchestrates <strong>Fetch → Decode → Execute → Write-back</strong> for instructions (Opcode + Operands; 400–550 instructions). <strong>Hardwired CU</strong> (RISC) uses fixed logic gates (fastest, rigid); <strong>Microprogrammed CU</strong> (CISC) uses microinstructions in PROM (flexible, slower).</li><li><strong>Modern CPU Trends:</strong> Integrating large <strong>on-chip cache</strong> and <strong>multi-core</strong> processors on one die.</li></ul>`
+      },
+      {
+        id: "qa5",
+        topic: "Memory, I/O & Utilities",
+        marks: "8 Marks",
+        q: "5. Primary & Cache Memory: Explain why RAM is needed alongside a large Hard Disk, RAM vs ROM, SRAM vs DRAM, and Cache Memory.",
+        a: `<ul><li><strong>Why RAM is needed with large HDDs:</strong> Secondary disks take <strong>5–20 ms</strong> (milliseconds) to fetch data mechanically, whereas CPU clocks run in nanoseconds. RAM operates at <strong>50–70 ns</strong>—vastly faster—holding running programs and active data so the CPU is not starved.</li><li><strong>RAM vs ROM:</strong> <strong>RAM</strong> is volatile read/write working memory erased at power-off. <strong>ROM</strong> is non-volatile firmware holding boot/POST routines (Mask ROM, one-time <strong>PROM</strong>, UV-erasable <strong>EPROM</strong>, electrically erasable <strong>EEPROM</strong>).</li><li><strong>SRAM vs DRAM:</strong> <strong>SRAM</strong> uses 6-transistor flip-flops, needs no refresh, is fastest &amp; costlier (used for Cache). <strong>DRAM</strong> stores charge in capacitors needing periodic refresh every few ms, is denser/cheaper (used for Main Memory).</li><li><strong>Cache Memory:</strong> High-speed SRAM (<strong>0.5–2.5 ns</strong>, ~2–3% of main memory) between CPU and RAM holding hot instructions/data to close the processor-memory speed gap.</li></ul>`
+      },
+      {
+        id: "qa6",
+        topic: "Memory, I/O & Utilities",
+        marks: "8 Marks",
+        q: "6. Storage Capacity Numericals: Derive and solve Hard Disk Pack and Magnetic Tape numericals (IGNOU B1U3 format).",
+        a: `<p><strong>Formulas to Memorize:</strong></p><ul><li><strong>Hard Disk Surfaces:</strong> If a pack has n plates (both sides coated), usable surfaces <strong>m = 2n</strong> (if top/bottom outer faces are unused, state m = 2n−2 as specified).</li><li><strong>Hard Disk Capacity:</strong> <strong>C = m × t × p × s bytes</strong> (surfaces × tracks/surface × sectors/track × bytes/sector). Divide by 1024<sup>3</sup> for GB.</li><li><strong>Recording Density:</strong> <strong>D = (s × p) / (π × d) bytes/inch</strong> (d = innermost track diameter).</li><li><strong>Magnetic Tape Capacity:</strong> <strong>C = Density (bpi) × Length (inches)</strong> (multiply feet × 12).</li></ul><p><strong>Solved Numerical 1 (HDD Pack &amp; Density):</strong> 6 plates (m = 12), t = 5250 tracks, s = 256 sectors, p = 512 B/sector, d = 2.5 in:<br/>• Capacity = 12 × 5250 × 256 × 512 = <strong>8,257,536,000 bytes = 7.69 GB</strong>.<br/>• Density = (256 × 512) / (3.14 × 2.5) = 131,072 / 7.85 = <strong>16,697 bytes/inch</strong>.</p><p><strong>Solved Numerical 2 (Magnetic Tape):</strong> Length = 3400 ft, Density = 900 bpi:<br/>• Length in inches = 3400 × 12 = 40,800 in. Capacity = 40,800 × 900 = <strong>36,720,000 bytes (~35 MB)</strong>.</p>`
+      },
+      {
+        id: "qa7",
+        topic: "Memory, I/O & Utilities",
+        marks: "6 Marks",
+        q: "7. Hard Disk Organization & Access Time: Explain Platters, Tracks, Sectors, Cylinders, Seek Time, Latency Time, and Access Time.",
+        a: `<p>Magnetic Hard Disks rotate rigid oxide/alloy platters at <strong>3600–7600 rpm</strong> with semi-random access managed by a disk controller.</p><ul><li><strong>Tracks &amp; Sectors:</strong> Each coated surface is formatted by the OS into concentric rings (<strong>Tracks</strong>, up to ~800/surface), each divided into pie-like arcs (<strong>Sectors</strong>, 10–100/track, commonly 512 B each).</li><li><strong>Cylinder &amp; Disk Address:</strong> Matching tracks at the exact same radius across all platters form a <strong>Cylinder</strong> (all R/W heads move together as a comb). Physical location = <strong>[Drive, Cylinder, Surface, Sector]</strong>.</li><li><strong>Seek Time (T<sub>s</sub>):</strong> Time taken by the read/write head arm to move radially to the target cylinder/track (averages <strong>10–15 ms</strong>; <strong>0 ms</strong> on fixed-head disks).</li><li><strong>Latency Time (t<sub>L</sub>):</strong> Rotational delay waiting for the desired sector to spin beneath the head.</li><li><strong>Access Time:</strong> <strong>Access Time = Seek Time + Latency Time</strong> (typically <strong>10–100 ms</strong>).</li></ul>`
+      },
+      {
+        id: "qa8",
+        topic: "Memory, I/O & Utilities",
+        marks: "6 Marks",
+        q: "8. Optical Memories & Winchester Disk: Explain CD-ROM, WORM (CD-R), CD-RW, DVD, and clarify how a Winchester Disk differs.",
+        a: `<p><strong>Optical Memories</strong> use a focused laser beam to burn/read microscopic pits along a spiral track on a 12 cm polycarbonate disc (non-contact → no head crash, <strong>15–20 year life</strong>):</p><ul><li><strong>CD-ROM:</strong> Compact Disc Read-Only Memory (&gt;600–650 MB, spiral CLV track, 25 mW write / 5 mW read laser, <strong>1X = 150 KB/s</strong>).</li><li><strong>WORM / CD-R:</strong> Write Once Read Many—user can record archival data once using an organic dye layer; cannot be erased.</li><li><strong>CD-RW:</strong> Rewritable optical disc using phase-change crystalline alloy heated by laser to erase and rewrite data.</li><li><strong>DVD (ROM / R / RAM):</strong> Uses shorter-wavelength red laser and tighter pits to store <strong>4.7 GB</strong> (single-layer), <strong>8.5 GB</strong> (dual-layer), up to <strong>20 GB</strong> (double-sided); <strong>1X = 1.38 MB/s</strong>.</li><li><strong>Winchester Disk (Clarification):</strong> Unlike optical media, a Winchester Disk is a <strong>sealed, air-filtered magnetic hard disk</strong> introduced by IBM in Winchester, NY (originally 30 MB fixed + 30 MB removable '30-30', typically <strong>7200 rpm</strong>).</li></ul>`
+      },
+      {
+        id: "qa9",
+        topic: "Memory, I/O & Utilities",
+        marks: "8 Marks",
+        q: "9. I/O Devices & Monitors: Explain key Input devices (Keyboard, Mouse, Light Pen, OMR, MICR, Bar Code) and compare CRT vs LCD vs LED monitors.",
+        a: `<p><strong>Input Devices convert human actions/source forms into binary signals:</strong> Keyboard (84/101–104/120–140 keys), Mouse (Mechanical/Optical/Cordless), Light Pen (detects CRT electron-beam position; does NOT work on LCD), Graphics Tablet, OMR (scans darkened exam bubbles), <strong>MICR</strong> (reads bank cheque iron-oxide ink in <strong>E13B font</strong>), and Bar Code Readers (13-digit optical codes).</p><div class="table-scroll"><table><thead><tr><th>Monitor</th><th>Working Principle</th><th>Pros &amp; Cons (IGNOU B1U4)</th></tr></thead><tbody><tr><td><strong>CRT</strong></td><td>Electron gun + copper steering coils excite phosphor dots</td><td>Variable resolution; bulky, high power, radiation/flicker</td></tr><tr><td><strong>LCD</strong></td><td>Liquid crystals backlit (TFT active matrix)</td><td>Slim, low radiation, flicker-free; fixed native resolution</td></tr><tr><td><strong>LED</strong></td><td>Semiconductor Light Emitting Diodes</td><td><strong>~3x longer life than LCD</strong>, fast warm-up, low space, zero CRT flicker</td></tr></tbody></table></div>`
+      },
+      {
+        id: "qa10",
+        topic: "Memory, I/O & Utilities",
+        marks: "6 Marks",
+        q: "10. Printers & Plotters: Compare Impact vs Non-Impact Printers (Daisy-Wheel, Dot-Matrix, Line, Inkjet, Laser, Thermal) and Plotters.",
+        a: `<ul><li><strong>Impact Printers</strong> press metallic/plastic type through an inked ribbon onto paper (noisy, support continuous sheets &amp; multi-part <strong>carbon copies</strong>):<ul><li><em>Daisy-Wheel:</em> Character printer with letter quality; slow &amp; noisy, no graphics.</li><li><em>Dot-Matrix (50–400 cps):</em> Pin matrix strikes ribbon; cheap, supports drafts &amp; carbon bills.</li><li><em>Line Printers (Drum/Chain, 300–2500 lpm):</em> Print an entire line at once for heavy data-center reports.</li></ul></li><li><strong>Non-Impact Printers</strong> form characters optically/electrostatically without striking paper (quiet, fast, sharp graphics):<ul><li><em>Inkjet (≥700 cps):</em> Sprays microscopic ink droplets; great photo color, nozzles can clog if idle.</li><li><em>Laser (10–200 ppm):</em> Laser draws page onto photosensitive drum, attracts toner, fuses with heat/pressure. Monochrome uses 1 toner; Color uses 4 toners (<strong>5–10x cost</strong>).</li></ul></li><li><strong>Plotters:</strong> Vector-graphics pens for CAD blueprints—<strong>Drum Plotters</strong> (paper rolls over drum) and <strong>Flat-Bed Plotters</strong> (stationary flat sheet).</li></ul>`
+      },
+      {
+        id: "qa11",
+        topic: "Memory, I/O & Utilities",
+        marks: "6 Marks",
+        q: "11. Computer Ports: What is a port? Compare Parallel, Serial, USB, and SCSI ports.",
+        a: `<p>A <strong>Port</strong> is a physical interface connector on the motherboard or adapter card through which the computer communicates with external peripheral devices.</p><ul><li><strong>Parallel Port:</strong> Transmits <strong>8 bits (1 byte) simultaneously</strong> along parallel wires. Fast over short distances; traditionally used for older printers/scanners.</li><li><strong>Serial Port (COM):</strong> Sends <strong>1 bit sequentially</strong> over one wire. Slower, but reliable over longer cable distances (serial mice, dial-up modems).</li><li><strong>USB (Universal Serial Bus):</strong> Modern hot-pluggable <strong>Plug-and-Play</strong> serial port supporting up to <strong>127 devices</strong> (flash drives, keyboards, cameras, printers) via hubs.</li><li><strong>SCSI (Small Computer System Interface):</strong> High-speed <strong>32-bit parallel bus</strong> that can <strong>daisy-chain up to 7 devices</strong> (servers, fast HDDs, scanners, tape backups); faster than standard serial/parallel ports.</li></ul>`
+      },
+      {
+        id: "qa12",
+        topic: "Memory, I/O & Utilities",
+        marks: "8 Marks",
+        q: "12. Utility Software: Explain Disk Defragmenter, CHKDSK (/f and /r), Data Compression (.zip), and System Restore.",
+        a: `<p><strong>Utility Software</strong> helps analyze, configure, optimize, and maintain a computer system (IGNOU Block 1 Unit 5):</p><ul><li><strong>Disk Defragmenter:</strong> Files saved/deleted over time break into non-contiguous clusters. Defragmenter consolidates fragments into <strong>contiguous disk sectors</strong>, minimizing R/W head movement and boosting speed.</li><li><strong>Disk Checker (CHKDSK):</strong> Scans partition integrity (exit codes 0–3). Running <strong>CHKDSK drive: /f</strong> repairs logical file-system errors; <strong>/r</strong> locates physical bad sectors and recovers readable info.</li><li><strong>Data Compression:</strong> Shrinks files (e.g. <strong>.zip</strong>, 6.5 MB → 2.5 MB) to save disk space, cut upload/download time, and add optional password encryption. Plain text compresses far more than JPEG/video.</li><li><strong>System Restore:</strong> Captures Restore Points of <strong>system files (.dll, .exe) and Windows Registry</strong> to roll back faulty driver/software installs without deleting personal documents.</li></ul>`
+      },
+      {
+        id: "qa13",
+        topic: "Software, OS & Cloud",
+        marks: "8 Marks",
+        q: "13. Language Translators: Explain and differentiate Assembler, Compiler, Interpreter, and Linker with execution flow.",
+        a: `<div class="qa-diagram"><div class="dg-row"><span class="dg-box">Source Code</span><span class="dg-arrow">→</span><span class="dg-box">Compiler / Assembler</span><span class="dg-arrow">→</span><span class="dg-box">Object File</span><span class="dg-arrow">→</span><span class="dg-box">Linker <span class="dg-sub">(+ Libraries)</span></span><span class="dg-arrow">→</span><span class="dg-box">Executable</span></div></div><ul><li><strong>Assembler:</strong> Translates human-readable <strong>assembly mnemonics</strong> (ADD, MOV) 1-to-1 into binary machine code.</li><li><strong>Compiler:</strong> Translates an entire high-level program (C, C++) into machine/object code before execution via 4 phases: <strong>Lexical, Syntax, Semantic, and Code Generation</strong>. Runs very fast once compiled.</li><li><strong>Interpreter:</strong> Reads, translates, and executes high-level code <strong>line by line</strong> without saving a separate object file (Python, BASIC). Easier debugging, slower execution.</li><li><strong>Linker:</strong> Combines multiple compiled object modules plus standard external library functions into a single relocatable executable file.</li></ul>`
+      },
+      {
+        id: "qa14",
+        topic: "Software, OS & Cloud",
+        marks: "6 Marks",
+        q: "14. Software Licensing: Why does software need a license? Trace its evolution and explain all license types.",
+        a: `<p><strong>Need &amp; Evolution:</strong> Early mainframe software was bundled free with hardware until vendors <strong>unbundled software in the late 1960s/early 1970s</strong>. Copyright and licensing became essential to protect developer intellectual property, stop illegal copying, define user counts, and state warranties/liability.</p><ul><li><strong>Individual Licenses:</strong> <em>Perpetual</em> (one-time payment, lifetime use of bought version) vs <em>Subscription</em> (annual/monthly renewal, continuous updates).</li><li><strong>Open Source Licenses:</strong> Allow viewing, modifying, and redistributing source code under OSD/GPL rules.</li><li><strong>Commercial License Models (IGNOU B2U1):</strong><ol><li><strong>Traditional:</strong> Standard per-seat/machine commercial buyout.</li><li><strong>Transaction-Based:</strong> Pricing tied to volume/transactions processed.</li><li><strong>Rental (SaaS / PaaS):</strong> Periodic utility/subscription billing for hosted software.</li><li><strong>Technology Partnerships:</strong> Joint enterprise co-licensing deals.</li></ol></li></ul>`
+      },
+      {
+        id: "qa15",
+        topic: "Software, OS & Cloud",
+        marks: "8 Marks",
+        q: "15. Perverse Software (Malware): Explain Virus, Worm, Trojan Horse, Rootkit, Trap Door, Logic/Time Bomb, Spyware & Keyloggers.",
+        a: `<p><strong>Perverse Software (Malware)</strong> is malicious code designed to harm data, hijack resources, or steal secrets (IGNOU Block 2 Unit 1):</p><ul><li><strong>Virus:</strong> Attaches to a host program or document (e.g. Randex, Melissa.A) and replicates/spreads only when the host runs.</li><li><strong>Worm:</strong> Standalone self-replicating malware that spreads autonomously over networks or email without human intervention (e.g. Bugbear.B, Sobig.D, Lovgate.F).</li><li><strong>Trojan Horse:</strong> Disguises itself as an appealing benign file (e.g. <em>saxophone.wav</em>); opens backdoors or deletes files when run, but <strong>does NOT self-replicate</strong>.</li><li><strong>Rootkits:</strong> Conceal running malicious processes and files from Task Bar / OS inspection.</li><li><strong>Trap Doors:</strong> Hidden developer backdoors bypassing normal login authentication.</li><li><strong>Logic / Time Bombs:</strong> Dormant non-replicating payloads triggered by a condition or date (e.g. Friday 13th, April 1st).</li><li><strong>Spyware, Keystroke Loggers &amp; Data-Stealing:</strong> Capture passwords/card data silently (e.g. TJX, OfficeMax breaches).</li></ul>`
+      },
+      {
+        id: "qa16",
+        topic: "Software, OS & Cloud",
+        marks: "6 Marks",
+        q: "16. Antivirus Countermeasures: How does Antivirus software detect malware, and what are its limitations/drawbacks?",
+        a: `<p>Antivirus suites defend systems using three core detection techniques alongside firewalls and OS patching (IGNOU B2U1):</p><ol><li><strong>Signature-Based Detection:</strong> Compares scanned files against a database of known byte signatures (very accurate for cataloged malware, but misses unknown threats).</li><li><strong>Heuristic-Based Detection:</strong> Analyzes program structure/instructions for suspicious rules/patterns typical of malware families (can catch variants).</li><li><strong>File Emulation (Sandboxing):</strong> Executes unknown files safely inside an isolated virtual CPU to observe whether they attempt malicious acts.</li></ol><p><strong>Drawbacks of Antivirus:</strong> Constant background CPU/RAM performance hit, false positives quarantining legitimate files, <strong>zero-day lag</strong> before signature updates ship, fake AV scams (Win Fixer), intrusive auto-renew billing, and kernel-level driver instability.</p>`
+      },
+      {
+        id: "qa17",
+        topic: "Software, OS & Cloud",
+        marks: "6 Marks",
+        q: "17. Open Source Software (OSS): Explain its features, 4 objectives, 6 OSD compliance criteria, examples, and business model.",
+        a: `<p><strong>Open Source Software</strong> distributes human-readable source code publicly so users can inspect, fix, customize, and share it.</p><ul><li><strong>4 Key Objectives:</strong> (1) Foster grass-root collaborative innovation, (2) Lower acquisition costs, (3) Improve security/quality via peer review, (4) Eliminate vendor lock-in.</li><li><strong>6 OSD Criteria (OSI):</strong> (1) Free redistribution, (2) Source code included/accessible, (3) Derived works permitted, (4) No discrimination against people, groups, or fields of endeavor, (5) License not specific to one product, (6) License must not restrict other bundled software.</li><li><strong>Examples &amp; Business Model:</strong> <strong>LAMP</strong> (Linux, Apache, MySQL, PHP), GNU, MediaWiki, Firefox, OpenOffice, FileZilla. Companies like <strong>Red Hat</strong> monetize via enterprise technical support, training, and customization services.</li></ul>`
+      },
+      {
+        id: "qa18",
+        topic: "Software, OS & Cloud",
+        marks: "8 Marks",
+        q: "18. Cloud Computing: Explain Cloud Computing, its 4 IGNOU features, service models (IaaS, PaaS, SaaS), benefits, and risks.",
+        a: `<p><strong>Cloud Computing (B2U1 Sec 1.3.1.4)</strong> is an Internet business/delivery model providing shared, scalable computing resources on demand via thin browser clients.</p><ul><li><strong>4 IGNOU Key Features:</strong> <strong>Infrastructure Sharing</strong> (multi-tenant pools), <strong>Scalability</strong> (instant elastic growth), <strong>Self-Service</strong> (automated browser provisioning), and <strong>Pay-Per-Use</strong> metered pricing.</li><li><strong>Three Service Models:</strong><ul><li><strong>IaaS (Infrastructure as a Service):</strong> Rents raw virtual machines, storage, and networks (e.g. AWS EC2).</li><li><strong>PaaS (Platform as a Service):</strong> Provides managed OS, middleware, and runtime for deploying apps (e.g. Windows Azure).</li><li><strong>SaaS (Software as a Service):</strong> 'On-Demand' complete software delivered in a web browser (e.g. Salesforce CRM vs on-premise SAP/Siebel).</li></ul></li><li><strong>Pros vs Risk:</strong> Cuts upfront CapEx and accelerates deployment, though sensitive sectors (banks/insurers) weigh multi-tenant data-security compliance carefully.</li></ul>`
+      },
+      {
+        id: "qa19",
+        topic: "Software, OS & Cloud",
+        marks: "8 Marks",
+        q: "19. Operating System Modes: Explain Batch Processing, Multiprogramming, and Time-Sharing Systems with comparison.",
+        a: `<p>IGNOU Block 2 Unit 2 traces OS evolution across three major execution modes:</p><ul><li><strong>Batch Processing (GM/IBM 701):</strong> Operator collects similar offline jobs onto punched cards/tapes; a resident <strong>Monitor</strong> runs one job at a time sequentially with zero user interaction during execution. CPU sits idle during slow I/O.</li><li><strong>Multiprogramming (Burroughs MCP, IBM OS/360 with JCL):</strong> Keeps multiple jobs in main RAM simultaneously. Whenever one job waits for slow I/O, the OS switches the CPU to another ready job. <strong>Objective: Maximize CPU utilization</strong>; directives given via <strong>JCL</strong>.</li><li><strong>Time-Sharing Systems (MULTICS, UNIX, Linux):</strong> Multiple online users share one CPU via interactive terminals. The scheduler assigns tiny <strong>time quanta</strong> in rapid round-robin succession so every user gets immediate feedback. <strong>Objective: Minimize response time</strong>.</li></ul>`
+      },
+      {
+        id: "qa20",
+        topic: "Basics, CPU & Numbers",
+        marks: "6 Marks (Short Notes)",
+        q: "20. Character Codes & Classification: Compare ASCII vs Unicode, plus Computer Classification by Size and Limitations.",
+        a: `<ul><li><strong>ASCII vs Unicode (B1U2):</strong> <strong>ASCII</strong> is a 7-bit code (8 bits with parity) containing 128 characters (33 control + 94 printable + space), designed for English. <strong>Unicode</strong> encodes &gt;107,000 characters across 90+ scripts via UTF-8, UCS-2, and UTF-16 so any language works uniformly.</li><li><strong>By Capacity/Size (B1U1):</strong> Microcomputers (PCs, 8/16/32-bit) → Minicomputers (multi-user 1960s) → Medium/Large → <strong>Mainframes</strong> (32-bit, DEC/ICL/IBM 3000, centralized databases &amp; WAN nodes) → <strong>Supercomputers</strong> (PARAM by C-DAC, Tianhe-1A, Blue Gene/L for climate/nuclear/physics).</li><li><strong>6 Computer Limitations:</strong> (1) Human-programmed/supervised, (2) No intelligence, (3) No self-care, (4) Emotionless, (5) Cannot think independently (even AI relies on human rules), (6) Rigid rule-based retrieval (no random human-like intuition).</li></ul>`
+      },
+      {
+        id: "qa21",
+        topic: "Networking & Web",
+        marks: "8 Marks",
+        q: "21. Network Topologies: Explain Star, Bus, Ring, and Tree topologies with diagrams, advantages, and disadvantages.",
+        a: `<p><strong>Topology</strong> describes the physical layout and logical flow path connecting network nodes (IGNOU Block 3 Unit 1):</p><div class="qa-diagram"><div class="dg-row"><span class="dg-box">Bus <span class="dg-sub">(T──PC1──PC2──T)</span></span><span class="dg-box">Star <span class="dg-sub">(Nodes ↔ Hub/Switch)</span></span><span class="dg-box">Ring <span class="dg-sub">(PC1→PC2→PC3→PC1)</span></span><span class="dg-box">Tree <span class="dg-sub">(Stars on Bus)</span></span></div></div><ul><li><strong>Bus:</strong> Passive linear backbone cable with terminators at both ends. <em>Pros:</em> cheap cable, easy small setup. <em>Cons:</em> degrades under load, single backbone cut kills LAN.</li><li><strong>Star:</strong> Every device connects point-to-point to a central Hub/Switch. <em>Pros:</em> easy fault isolation &amp; adding nodes. <em>Cons:</em> more cabling, central hub is a single point of failure.</li><li><strong>Ring:</strong> Active stations linked in a closed unidirectional token loop (IBM Token Ring, FDDI). <em>Pros:</em> fair collision-free access. <em>Cons:</em> hard to troubleshoot; broken link stops loop.</li><li><strong>Tree:</strong> Hierarchical expansion linking multiple Star hubs along a Bus backbone; scalable, though root segment breaks isolate sub-trees.</li></ul>`
+      },
+      {
+        id: "qa22",
+        topic: "Networking & Web",
+        marks: "8 Marks",
+        q: "22. Networking Devices: Explain Router, Switch, Hub, Gateway, Repeater, Bridge, and Modem.",
+        a: `<ul><li><strong>Repeater (OSI Layer 1):</strong> Regenerates and boosts weak attenuated signals so cables can cover longer distances.</li><li><strong>Hub (Layer 1):</strong> Multi-port repeater; least intelligent—broadcasts incoming frames out of ALL other ports, causing collisions.</li><li><strong>Bridge (Layer 2):</strong> Links two LAN segments and filters local traffic using MAC addresses.</li><li><strong>Switch (Layer 2 Switching Hub):</strong> Learns device MAC addresses per port and forwards frames <strong>only to the destination port</strong>; eliminates collisions and suits LANs with 20+ users.</li><li><strong>Router (Layer 3 Network):</strong> Reads destination IP addresses, picks the best congestion-free path across distinct networks.</li><li><strong>Gateway (All 7 OSI Layers):</strong> Full protocol converter translating incompatible formats between dissimilar networks/ISPs (slower, high capability).</li><li><strong>Modem (Modulator-Demodulator):</strong> Converts digital bits ↔ analog waves over phone/broadband lines (internal PCI or external USB/Serial).</li></ul>`
+      },
+      {
+        id: "qa23",
+        topic: "Networking & Web",
+        marks: "6 Marks",
+        q: "23. IPv4 Structure: Explain 32-bit IPv4 format, Net ID vs Host ID, Subnet Mask, Private Ranges, and IPv6.",
+        a: `<p>An <strong>IPv4 Address</strong> is a <strong>32-bit (4-byte)</strong> logical network identifier written in <strong>dotted-decimal notation</strong> across 4 octets, each ranging <strong>0 to 255</strong> (e.g. 192.168.10.25).</p><ul><li><strong>Two Parts:</strong> <strong>Network ID (Net ID)</strong> (identifies the network, 8–24 bits or CIDR prefix) + <strong>Host / Device ID</strong> (identifies the specific machine on that network).</li><li><strong>Subnet Mask:</strong> A 32-bit mask (e.g. <strong>255.255.255.0</strong>) that separates Net ID bits (1s) from Host ID bits (0s). Address 255.255.255.255 is broadcast.</li><li><strong>Private Non-Routable IPv4 Ranges:</strong> <strong>10.0.0.0/8</strong>, <strong>172.16.0.0–172.31.255.255</strong>, and <strong>192.168.0.0/16</strong> (used safely inside local LANs behind NAT).</li><li><strong>IPv6 Upgrade:</strong> Uses <strong>128-bit addresses</strong> (~3.4 × 10<sup>38</sup> unique hosts) to solve IPv4 exhaustion.</li></ul>`
+      },
+      {
+        id: "qa24",
+        topic: "Networking & Web",
+        marks: "5 Marks",
+        q: "24. URL vs IP Address: Explain URL syntax and clearly distinguish a URL from an IP Address.",
+        a: `<p><strong>URL (Uniform Resource Locator)</strong> syntax: <code>protocol://FQDN[:port]/path</code> (e.g. <em>http://www.ignou.ac.in:80/courses/bca.html</em>).</p><div class="table-scroll"><table><thead><tr><th>Basis</th><th>URL</th><th>IP Address</th></tr></thead><tbody><tr><td><strong>Purpose</strong></td><td>Locates a specific web page, file, or service</td><td>Uniquely identifies a host network interface for routing</td></tr><tr><td><strong>Readability</strong></td><td>Human-friendly text string (domain + path)</td><td>Numeric 32-bit dotted decimal (IPv4) or hex (IPv6)</td></tr><tr><td><strong>Components</strong></td><td>Protocol (http/ftp), Domain, optional Port (:80/:21), Path</td><td>Network ID + Host/Device ID (via Subnet Mask)</td></tr><tr><td><strong>Dependence</strong></td><td>Depends on DNS to resolve its domain to an IP</td><td>Directly understood by Layer-3 Routers</td></tr></tbody></table></div>`
+      },
+      {
+        id: "qa25",
+        topic: "Networking & Web",
+        marks: "6 Marks",
+        q: "25. DNS and Its Functions: Explain the Domain Name System hierarchy and the 3-step name resolution process.",
+        a: `<p>Developed in <strong>1983 at the University of Wisconsin</strong>, the <strong>Domain Name System (DNS)</strong> is a <strong>hierarchical, distributed database</strong> that maps easy human domain names (e.g. <em>www.ignou.ac.in</em>) to numeric IP addresses.</p><div class="qa-diagram"><div class="dg-row"><span class="dg-box">Root (.)</span><span class="dg-arrow">→</span><span class="dg-box">TLD (.in / .com)</span><span class="dg-arrow">→</span><span class="dg-box">Second-Level (.ac.in)</span><span class="dg-arrow">→</span><span class="dg-box">Subdomain (ignou.ac.in)</span></div></div><ul><li><strong>Key Functions:</strong> Domain-to-IP translation (A/AAAA records), decentralized zone administration (no single server bottleneck), fault tolerance/caching, and email server lookup (MX).</li><li><strong>3-Step Resolution Process (B3U1):</strong> (1) User types domain in browser → sent to local DNS resolver; (2) If uncached, resolver queries Root → TLD → Authoritative DNS servers down the hierarchy; (3) Mapped IP address returns to browser to open the TCP connection.</li></ul>`
+      },
+      {
+        id: "qa26",
+        topic: "Networking & Web",
+        marks: "10 Marks",
+        q: "26. OSI Reference Model: Draw and explain all Seven Layers of the ISO-OSI Model with protocols, PDUs, and functions.",
+        a: `<p>Defined by ISO, the <strong>7-Layer OSI Model</strong> standardizes network communication from raw hardware bits to user apps:</p><div class="table-scroll"><table><thead><tr><th>Layer</th><th>Name &amp; PDU</th><th>Key Responsibilities &amp; Devices/Protocols</th></tr></thead><tbody><tr><td><strong>7</strong></td><td>Application <span class="dg-sub">(Data)</span></td><td>User network interface: HTTP, FTP, SMTP, DNS</td></tr><tr><td><strong>6</strong></td><td>Presentation <span class="dg-sub">(Data)</span></td><td>Syntax translation, data <strong>compression &amp; encryption</strong></td></tr><tr><td><strong>5</strong></td><td>Session <span class="dg-sub">(Data)</span></td><td>Establishes, syncs (checkpoints), and tears down dialogs</td></tr><tr><td><strong>4</strong></td><td>Transport <span class="dg-sub">(Segments)</span></td><td>End-to-end delivery, error recovery, flow control (<strong>TCP/UDP</strong>)</td></tr><tr><td><strong>3</strong></td><td>Network <span class="dg-sub">(Packets)</span></td><td>Logical addressing (IP) &amp; best-path routing (<strong>Routers</strong>)</td></tr><tr><td><strong>2</strong></td><td>Data-Link <span class="dg-sub">(Frames)</span></td><td>Physical <strong>MAC addressing</strong>, framing, link errors (<strong>Switch/Bridge</strong>)</td></tr><tr><td><strong>1</strong></td><td>Physical <span class="dg-sub">(Bits)</span></td><td>Raw 0/1 voltage/light pulses, cables, pins (<strong>Hub/Repeater</strong>)</td></tr></tbody></table></div>`
+      },
+      {
+        id: "qa27",
+        topic: "Networking & Web",
+        marks: "8 Marks",
+        q: "27. TCP/IP Model: Explain all Four Layers of the TCP/IP Model, comparison with OSI, and major benefits.",
+        a: `<p>The <strong>TCP/IP Reference Model</strong> condenses OSI's 7 layers into <strong>4 practical Internet layers</strong>:</p><ol><li><strong>Application Layer:</strong> Merges OSI Layers 5–7 (Session + Presentation + Application). Protocols: <strong>HTTP (port 80), FTP (port 21), SMTP, DNS</strong>.</li><li><strong>Transport Layer:</strong> End-to-end delivery using <strong>TCP</strong> (connection-oriented, reliable, ordered) or <strong>UDP</strong> (connectionless, lightweight/fast streaming).</li><li><strong>Internet Layer:</strong> Corresponds to OSI Network Layer; uses <strong>IP / IPSec</strong> for hop-by-hop logical addressing and routing packets across networks.</li><li><strong>Host-to-Host Network Layer:</strong> Merges OSI Physical + Data-Link; puts packets onto LAN/WAN media using <strong>Ethernet, PPP, PPPoE</strong>.</li></ol><p><strong>Four Key Benefits (B3U1):</strong> Cross-platform interoperability, automatic recovery from intermediate node failures, non-disruptive addition of new networks, and high packet delivery reliability.</p>`
+      },
+      {
+        id: "qa28",
+        topic: "Networking & Web",
+        marks: "6 Marks",
+        q: "28. Cookies & Proxy Servers: Explain how Browser Cookies (B3U2) and Proxy Servers (B1U5) work, including benefits and privacy concerns.",
+        a: `<ul><li><strong>Browser Cookies (Block 3 Unit 2):</strong> A cookie is a <strong>small text message</strong> sent by a web server, saved as a text file by the browser, and automatically sent back with subsequent requests. It preserves user state (logins, carts, themes) across stateless HTTP. <em>Security Note:</em> Cookies are <strong>NOT executable programs</strong>—they cannot spread viruses or read your HDD—but persistent cookies on shared computers create privacy risks.</li><li><strong>Proxy Server (Block 1 Unit 5 Sec 5.6.3):</strong> An intermediary server sitting between client PCs and the external Internet (commonly IE port <strong>8080</strong>):<ul><li><em>Caching:</em> Stores pages requested by User X so User Y loads them fast locally.</li><li><em>Filtering &amp; Security:</em> Blocks unauthorized websites in offices/campuses and hides internal LAN IP addresses.</li></ul></li></ul>`
+      },
+      {
+        id: "qa29",
+        topic: "Networking & Web",
+        marks: "5 Marks",
+        q: "29. Wiki: What is a Wiki? Explain its origin, key characteristics, MediaWiki engine, and IGNOU's Vedyadhara.",
+        a: `<p><strong>Wiki</strong> (from Hawaiian <em>wikiwiki</em> = quick, or "What I Know Is") is a collaborative website enabling communities to create and edit interlinked pages directly inside a browser using simple markup.</p><ul><li><strong>Origin:</strong> Invented by <strong>Ward Cunningham</strong> in <strong>1995</strong> (<em>WikiWikiWeb</em>).</li><li><strong>Three Core Characteristics (B3U3):</strong><ol><li>Authorized/registered users can easily create and edit pages with plain wiki markup.</li><li>Any page links effortlessly to related wiki pages via hyperlinks.</li><li>Every article provides a <strong>Discussion tab</strong> plus a <strong>complete Edit Revision History</strong> (reverting vandalism).</li></ol></li><li><strong>Engines &amp; Examples:</strong> <strong>MediaWiki</strong> is the flagship open-source engine powering <strong>Wikipedia</strong> and IGNOU's own educational wiki portal <strong>Vedyadhara</strong> (<em>vedyadhara.ignou.ac.in/wiki</em>).</li></ul>`
+      },
+      {
+        id: "qa30",
+        topic: "Networking & Web",
+        marks: "8 Marks",
+        q: "30. E-Learning: Define E-Learning, explain its 4-stage content development, LMS/MOODLE, IGNOU model, and pros/cons.",
+        a: `<p><strong>E-Learning</strong> is academically facilitated electronic learning delivered over computers/Internet using multimedia, self-assessment quizzes, assignments, and web conferencing.</p><ul><li><strong>4-Phase Content Development (B3U3):</strong> <strong>Analysis</strong> (audience/objectives) → <strong>Design</strong> (storyboard &amp; interactivity) → <strong>Implementation</strong> (authoring/coding) → <strong>Verification</strong> (testing &amp; review).</li><li><strong>LMS &amp; MOODLE:</strong> Learning Management Systems handle login, tracking, and grading. <strong>MOODLE</strong> (<em>Modular Object-Oriented Dynamic Learning Environment</em>) is the premier open-source LMS/CMS.</li><li><strong>IGNOU E-Learning:</strong> Integrates <strong>ignouonline.ac.in</strong>, Vedyadhara Wiki, and the interactive Input Block <strong>'J'</strong> learning model.</li><li><strong>Advantages vs Cons:</strong> Fast content updates, self-paced anytime/anywhere access, consistent delivery; <em>Drawbacks:</em> high setup/team cost, requires student self-motivation, live mentoring restricted to scheduled slots.</li></ul>`
+      }
+    ];
+
+    const STORAGE_KEY = "bcs111_full_exam_v1";
+
+    function loadState() {
+      const fallback = {
+        mode: "flashcards",
+        topic: "All",
+        fcIndex: 0,
+        fcFlipped: false,
+        fcOnlyReview: false,
+        fcStatus: {},
+        mcqIndex: 0,
+        mcqAnswered: {},
+        mcqRetryWrong: false,
+        fibIndex: 0,
+        fibAnswered: {},
+        fibHintShown: {},
+        fibRetryWrong: false,
+        tfIndex: 0,
+        tfAnswered: {},
+        tfRetryWrong: false,
+        qaIndex: 0,
+        qaPractice: false,
+        qaDrafts: {},
+        qaRevealInPractice: {},
+        qaReady: {}
+      };
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? { ...fallback, ...JSON.parse(raw) } : fallback;
+      } catch {
+        return fallback;
+      }
+    }
+
+    let state = loadState();
+
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
+    }
+
+    function normalizeAnswer(str) {
+      return String(str || "")
+        .trim()
+        .toLowerCase()
+        .replace(/[.,\/#!$%\^&\*;:{}=\-_`~()'"]/g, " ")
+        .replace(/\s+/g, " ")
+        .trim();
+    }
+
+    function isFibCorrect(item, userInput) {
+      const normUser = normalizeAnswer(userInput);
+      if (!normUser) return false;
+      return item.answers.some(ans => normalizeAnswer(ans) === normUser);
+    }
+
+    function getFilteredItems(list, mode) {
+      let items = state.topic === "All" ? [...list] : list.filter(x => x.topic === state.topic);
+
+      if (mode === "flashcards" && state.fcOnlyReview) {
+        items = items.filter(x => state.fcStatus[x.id] !== "mastered");
+      } else if (mode === "mcq" && state.mcqRetryWrong) {
+        items = items.filter(x => state.mcqAnswered[x.id] !== undefined && state.mcqAnswered[x.id] !== x.answer);
+      } else if (mode === "fib" && state.fibRetryWrong) {
+        items = items.filter(x => state.fibAnswered[x.id] !== undefined && !state.fibAnswered[x.id].ok);
+      } else if (mode === "tf" && state.tfRetryWrong) {
+        items = items.filter(x => state.tfAnswered[x.id] !== undefined && state.tfAnswered[x.id] !== x.answer);
+      }
+
+      return items;
+    }
+
+    function updateHeader() {
+      let right = 0, total = 0;
+      for (const q of MCQS) if (state.mcqAnswered[q.id] !== undefined) { total++; if (state.mcqAnswered[q.id] === q.answer) right++; }
+      for (const q of FIBS) if (state.fibAnswered[q.id] !== undefined) { total++; if (state.fibAnswered[q.id].ok) right++; }
+      for (const q of TRUE_FALSE) if (state.tfAnswered[q.id] !== undefined) { total++; if (state.tfAnswered[q.id] === q.answer) right++; }
+
+      document.getElementById("scoreSummary").textContent = total > 0 ? `Score ${right}/${total}` : "";
+    }
+
+    function renderSegmented() {
+      document.querySelectorAll(".seg-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.mode === state.mode);
+      });
+    }
+
+    function renderSubbar() {
+      const subbar = document.getElementById("subbar");
+      const progressLine = document.getElementById("progressLine");
+
+      if (state.mode === "notes") {
+        subbar.classList.add("hidden");
+        progressLine.classList.add("hidden");
+        return;
+      }
+
+      subbar.classList.remove("hidden");
+      progressLine.classList.remove("hidden");
+
+      const sel = document.getElementById("topicSelect");
+      sel.innerHTML = TOPICS.map(t =>
+        `<option value="${t}" ${state.topic === t ? "selected" : ""}>${t === "All" ? "All Topics" : t}</option>`
+      ).join("");
+
+      const toggleBtn = document.getElementById("modeToggleBtn");
+      if (state.mode === "flashcards") {
+        toggleBtn.textContent = "Unmastered";
+        toggleBtn.classList.toggle("active", !!state.fcOnlyReview);
+      } else if (state.mode === "qa") {
+        toggleBtn.textContent = "Practice";
+        toggleBtn.classList.toggle("active", state.qaPractice === true);
+      } else {
+        const key = state.mode === "mcq" ? "mcqRetryWrong" : state.mode === "fib" ? "fibRetryWrong" : "tfRetryWrong";
+        toggleBtn.textContent = "Missed";
+        toggleBtn.classList.toggle("active", !!state[key]);
+      }
+    }
+
+    function setProgress(idx, total) {
+      const safeTotal = Math.max(total, 1);
+      const safeIdx = Math.min(idx, safeTotal - 1);
+      document.getElementById("counter").textContent = total > 0 ? `${safeIdx + 1} of ${total}` : "0 items";
+      document.getElementById("progressFill").style.width = total > 0 ? `${((safeIdx + 1) / safeTotal) * 100}%` : "0%";
+    }
+
+    function renderEmpty(stage, message, label, onAction) {
+      setProgress(0, 0);
+      stage.innerHTML = `
+        <div class="card" style="justify-content: center; align-items: center; text-align: center;">
+          <p class="q-prompt" style="margin-bottom: 16px;">${message}</p>
+          <button class="btn btn-white" style="flex: 0 0 auto; min-width: 140px;" id="emptyBtn" type="button">${label}</button>
+        </div>
+      `;
+      document.getElementById("emptyBtn").addEventListener("click", onAction);
+    }
+
+    function attachSwipe(el, onPrev, onNext) {
+      let sx = 0, sy = 0;
+      el.addEventListener("touchstart", (e) => {
+        if (e.touches.length !== 1) return;
+        sx = e.touches[0].clientX;
+        sy = e.touches[0].clientY;
+      }, { passive: true });
+      el.addEventListener("touchend", (e) => {
+        if (!e.changedTouches || e.changedTouches.length !== 1) return;
+        const dx = e.changedTouches[0].clientX - sx;
+        const dy = e.changedTouches[0].clientY - sy;
+        if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+          if (dx < 0) onNext();
+          else onPrev();
+        }
+      }, { passive: true });
+    }
+
+    function renderFlashcards(stage) {
+      const items = getFilteredItems(FLASHCARDS, "flashcards");
+      if (items.length === 0) {
+        renderEmpty(stage, "All flashcards here are marked as known.", "Show all", () => {
+          state.fcOnlyReview = false;
+          state.fcIndex = 0;
+          saveState();
+          render();
+        });
+        return;
+      }
+
+      if (state.fcIndex >= items.length) state.fcIndex = 0;
+      const card = items[state.fcIndex];
+      const known = state.fcStatus[card.id] === "mastered";
+      setProgress(state.fcIndex, items.length);
+
+      stage.innerHTML = `
+        <div class="card flashcard" id="fcCard" role="button" tabindex="0">
+          <div class="card-meta">
+            <span>${card.topic}</span>
+            <button class="known-pill ${known ? "known" : ""}" id="knownBtn" type="button">
+              ${known ? "✓ Known" : "Mark known"}
+            </button>
+          </div>
+          <div class="fc-body">
+            <p class="fc-q">${card.q}</p>
+            ${state.fcFlipped
+              ? `<div class="fc-a">${card.a}</div>`
+              : `<div class="fc-tap-note">Tap to reveal answer</div>`
+            }
+          </div>
+          <div style="height: 2px;"></div>
+        </div>
+        <div class="nav-row">
+          <button class="btn" id="prevBtn" type="button" ${state.fcIndex === 0 ? "disabled" : ""}>Previous</button>
+          <button class="btn" id="flipBtn" type="button">${state.fcFlipped ? "Hide" : "Reveal"}</button>
+          <button class="btn btn-white" id="nextBtn" type="button" ${state.fcIndex === items.length - 1 ? "disabled" : ""}>Next</button>
+        </div>
+      `;
+
+      const goPrev = () => {
+        if (state.fcIndex > 0) { state.fcIndex--; state.fcFlipped = false; saveState(); render(); }
+      };
+      const goNext = () => {
+        if (state.fcIndex < items.length - 1) { state.fcIndex++; state.fcFlipped = false; saveState(); render(); }
+      };
+      const flip = () => {
+        state.fcFlipped = !state.fcFlipped;
+        saveState();
+        render();
+      };
+
+      const fcCard = document.getElementById("fcCard");
+      fcCard.addEventListener("click", (e) => {
+        if (e.target.closest("#knownBtn")) return;
+        if (window.getSelection && window.getSelection().toString().length > 0) return;
+        flip();
+      });
+      attachSwipe(fcCard, goPrev, goNext);
+
+      document.getElementById("knownBtn").addEventListener("click", (e) => {
+        e.stopPropagation();
+        state.fcStatus[card.id] = known ? "unseen" : "mastered";
+        if (!known && !state.fcOnlyReview && state.fcIndex < items.length - 1) {
+          state.fcIndex++;
+          state.fcFlipped = false;
+        }
+        saveState();
+        render();
+      });
+
+      document.getElementById("flipBtn").addEventListener("click", flip);
+      document.getElementById("prevBtn").addEventListener("click", goPrev);
+      document.getElementById("nextBtn").addEventListener("click", goNext);
+    }
+
+    function renderMcq(stage) {
+      const items = getFilteredItems(MCQS, "mcq");
+      if (items.length === 0) {
+        renderEmpty(stage, "No missed MCQs in this topic.", "Show all", () => {
+          state.mcqRetryWrong = false;
+          state.mcqIndex = 0;
+          saveState();
+          render();
+        });
+        return;
+      }
+
+      if (state.mcqIndex >= items.length) state.mcqIndex = 0;
+      const item = items[state.mcqIndex];
+      const chosen = state.mcqAnswered[item.id];
+      const answered = chosen !== undefined;
+      setProgress(state.mcqIndex, items.length);
+
+      const optsHtml = item.options.map((opt, i) => {
+        let cls = "opt";
+        if (answered) {
+          if (i === item.answer) cls += " correct";
+          else if (i === chosen) cls += " wrong";
+        }
+        return `<button class="${cls}" data-idx="${i}" type="button" ${answered ? "disabled" : ""}>${opt}</button>`;
+      }).join("");
+
+      const fbHtml = answered ? `
+        <div class="feedback ${chosen === item.answer ? "correct" : "wrong"}">
+          <span class="feedback-head">${chosen === item.answer ? "Correct" : "Incorrect"}</span>
+          ${item.exp}
+        </div>
+      ` : "";
+
+      stage.innerHTML = `
+        <div class="card" id="qCard">
+          <div class="card-meta"><span>${item.topic}</span></div>
+          <p class="q-prompt">${item.q}</p>
+          <div class="options">${optsHtml}</div>
+          ${fbHtml}
+        </div>
+        <div class="nav-row">
+          <button class="btn" id="prevBtn" type="button" ${state.mcqIndex === 0 ? "disabled" : ""}>Previous</button>
+          <button class="btn btn-white" id="nextBtn" type="button" ${state.mcqIndex === items.length - 1 ? "disabled" : ""}>Next</button>
+        </div>
+      `;
+
+      const goPrev = () => { if (state.mcqIndex > 0) { state.mcqIndex--; saveState(); render(); } };
+      const goNext = () => { if (state.mcqIndex < items.length - 1) { state.mcqIndex++; saveState(); render(); } };
+      attachSwipe(document.getElementById("qCard"), goPrev, goNext);
+
+      stage.querySelectorAll(".opt").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.mcqAnswered[item.id] = Number(btn.dataset.idx);
+          saveState();
+          render();
+        });
+      });
+      document.getElementById("prevBtn").addEventListener("click", goPrev);
+      document.getElementById("nextBtn").addEventListener("click", goNext);
+    }
+
+    function renderFib(stage) {
+      const items = getFilteredItems(FIBS, "fib");
+      if (items.length === 0) {
+        renderEmpty(stage, "No missed Fill-in-the-Blank items in this topic.", "Show all", () => {
+          state.fibRetryWrong = false;
+          state.fibIndex = 0;
+          saveState();
+          render();
+        });
+        return;
+      }
+
+      if (state.fibIndex >= items.length) state.fibIndex = 0;
+      const item = items[state.fibIndex];
+      const rec = state.fibAnswered[item.id];
+      const answered = rec !== undefined;
+      const hintOn = !!state.fibHintShown[item.id];
+      setProgress(state.fibIndex, items.length);
+
+      const primary = item.answers[0];
+      const hintMask = primary.split(" ").map(w => w[0] + "_".repeat(Math.max(w.length - 1, 1))).join(" ");
+      const inputCls = answered ? (rec.ok ? "fib-input correct" : "fib-input wrong") : "fib-input";
+      const valEsc = (answered ? rec.input : "").replace(/"/g, "&quot;");
+
+      const fbHtml = answered ? `
+        <div class="feedback ${rec.ok ? "correct" : "wrong"}">
+          <span class="feedback-head">${rec.ok ? "Correct" : `Answer: ${primary}`}</span>
+          ${item.exp}
+        </div>
+      ` : "";
+
+      stage.innerHTML = `
+        <div class="card" id="qCard">
+          <div class="card-meta">
+            <span>${item.topic}</span>
+            ${!answered ? `<button class="text-btn" id="hintBtn" type="button">Hint</button>` : ""}
+          </div>
+          <p class="q-prompt">${item.q}</p>
+          <form class="fib-row" id="fibForm">
+            <input class="${inputCls}" id="fibInput" type="text" placeholder="Type answer" value="${valEsc}" ${answered ? "disabled" : ""} autocomplete="off" />
+            ${answered
+              ? `<button class="btn fib-submit" id="retryOneBtn" type="button">Retry</button>`
+              : `<button class="btn btn-white fib-submit" type="submit">Check</button>`
+            }
+          </form>
+          ${hintOn && !answered ? `<div class="fib-hint">Hint: ${hintMask}</div>` : ""}
+          ${fbHtml}
+        </div>
+        <div class="nav-row">
+          <button class="btn" id="prevBtn" type="button" ${state.fibIndex === 0 ? "disabled" : ""}>Previous</button>
+          <button class="btn btn-white" id="nextBtn" type="button" ${state.fibIndex === items.length - 1 ? "disabled" : ""}>Next</button>
+        </div>
+      `;
+
+      const goPrev = () => { if (state.fibIndex > 0) { state.fibIndex--; saveState(); render(); } };
+      const goNext = () => { if (state.fibIndex < items.length - 1) { state.fibIndex++; saveState(); render(); } };
+      attachSwipe(document.getElementById("qCard"), goPrev, goNext);
+
+      if (!answered) {
+        const inputEl = document.getElementById("fibInput");
+        document.getElementById("fibForm").addEventListener("submit", (e) => {
+          e.preventDefault();
+          const val = inputEl.value;
+          if (!val.trim()) return;
+          state.fibAnswered[item.id] = { input: val, ok: isFibCorrect(item, val) };
+          saveState();
+          render();
+        });
+        document.getElementById("hintBtn").addEventListener("click", () => {
+          state.fibHintShown[item.id] = true;
+          saveState();
+          render();
+        });
+      } else {
+        document.getElementById("retryOneBtn").addEventListener("click", () => {
+          delete state.fibAnswered[item.id];
+          saveState();
+          render();
+        });
+      }
+
+      document.getElementById("prevBtn").addEventListener("click", goPrev);
+      document.getElementById("nextBtn").addEventListener("click", goNext);
+    }
+
+    function renderTf(stage) {
+      const items = getFilteredItems(TRUE_FALSE, "tf");
+      if (items.length === 0) {
+        renderEmpty(stage, "No missed True/False statements in this topic.", "Show all", () => {
+          state.tfRetryWrong = false;
+          state.tfIndex = 0;
+          saveState();
+          render();
+        });
+        return;
+      }
+
+      if (state.tfIndex >= items.length) state.tfIndex = 0;
+      const item = items[state.tfIndex];
+      const chosen = state.tfAnswered[item.id];
+      const answered = chosen !== undefined;
+      setProgress(state.tfIndex, items.length);
+
+      const btnClass = (val) => {
+        let cls = "opt";
+        if (answered) {
+          if (val === item.answer) cls += " correct";
+          else if (val === chosen) cls += " wrong";
+        }
+        return cls;
+      };
+
+      const fbHtml = answered ? `
+        <div class="feedback ${chosen === item.answer ? "correct" : "wrong"}">
+          <span class="feedback-head">${chosen === item.answer ? "Correct" : `Answer: ${item.answer ? "True" : "False"}`}</span>
+          ${item.exp}
+        </div>
+      ` : "";
+
+      stage.innerHTML = `
+        <div class="card" id="qCard">
+          <div class="card-meta"><span>${item.topic}</span></div>
+          <p class="q-prompt">${item.q}</p>
+          <div class="tf-row">
+            <button class="${btnClass(true)}" data-val="true" type="button" ${answered ? "disabled" : ""}>True</button>
+            <button class="${btnClass(false)}" data-val="false" type="button" ${answered ? "disabled" : ""}>False</button>
+          </div>
+          ${fbHtml}
+        </div>
+        <div class="nav-row">
+          <button class="btn" id="prevBtn" type="button" ${state.tfIndex === 0 ? "disabled" : ""}>Previous</button>
+          <button class="btn btn-white" id="nextBtn" type="button" ${state.tfIndex === items.length - 1 ? "disabled" : ""}>Next</button>
+        </div>
+      `;
+
+      const goPrev = () => { if (state.tfIndex > 0) { state.tfIndex--; saveState(); render(); } };
+      const goNext = () => { if (state.tfIndex < items.length - 1) { state.tfIndex++; saveState(); render(); } };
+      attachSwipe(document.getElementById("qCard"), goPrev, goNext);
+
+      stage.querySelectorAll(".tf-row .opt").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.tfAnswered[item.id] = btn.dataset.val === "true";
+          saveState();
+          render();
+        });
+      });
+      document.getElementById("prevBtn").addEventListener("click", goPrev);
+      document.getElementById("nextBtn").addEventListener("click", goNext);
+    }
+
+    function renderQa(stage) {
+      const items = getFilteredItems(WRITTEN_QA, "qa");
+      if (items.length === 0) {
+        renderEmpty(stage, "No questions match this topic.", "Show all", () => {
+          state.topic = "All";
+          state.qaIndex = 0;
+          saveState();
+          render();
+        });
+        return;
+      }
+
+      if (state.qaIndex >= items.length) state.qaIndex = 0;
+      const item = items[state.qaIndex];
+      const ready = !!state.qaReady[item.id];
+      const inPractice = state.qaPractice === true;
+      const showAns = !inPractice || !!state.qaRevealInPractice[item.id];
+      const draftVal = (state.qaDrafts[item.id] || "").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+      setProgress(state.qaIndex, items.length);
+
+      stage.innerHTML = `
+        <div class="card" id="qaCard">
+          <div class="card-meta">
+            <span>${item.topic} · ${item.marks}</span>
+            <button class="known-pill ${ready ? "known" : ""}" id="qaReadyBtn" type="button">
+              ${ready ? "✓ Ready" : "Mark ready"}
+            </button>
+          </div>
+          <p class="q-prompt">${item.q}</p>
+          ${inPractice ? `
+            <textarea class="qa-scratch" id="qaScratch" placeholder="Write key points or outline your exam answer here...">${draftVal}</textarea>
+          ` : ""}
+          ${showAns ? `<div class="qa-answer">${item.a}</div>` : ""}
+        </div>
+        <div class="nav-row">
+          <button class="btn" id="prevBtn" type="button" ${state.qaIndex === 0 ? "disabled" : ""}>Previous</button>
+          ${inPractice ? `
+            <button class="btn" id="qaRevealBtn" type="button">${showAns ? "Hide Answer" : "Show Answer"}</button>
+          ` : ""}
+          <button class="btn btn-white" id="nextBtn" type="button" ${state.qaIndex === items.length - 1 ? "disabled" : ""}>Next</button>
+        </div>
+      `;
+
+      const goPrev = () => { if (state.qaIndex > 0) { state.qaIndex--; saveState(); render(); } };
+      const goNext = () => { if (state.qaIndex < items.length - 1) { state.qaIndex++; saveState(); render(); } };
+      attachSwipe(document.getElementById("qaCard"), goPrev, goNext);
+
+      document.getElementById("qaReadyBtn").addEventListener("click", () => {
+        state.qaReady[item.id] = !ready;
+        saveState();
+        render();
+      });
+
+      if (inPractice) {
+        const scratch = document.getElementById("qaScratch");
+        scratch.addEventListener("input", () => {
+          state.qaDrafts[item.id] = scratch.value;
+          saveState();
+        });
+        document.getElementById("qaRevealBtn").addEventListener("click", () => {
+          state.qaRevealInPractice[item.id] = !showAns;
+          saveState();
+          render();
+        });
+      }
+
+      document.getElementById("prevBtn").addEventListener("click", goPrev);
+      document.getElementById("nextBtn").addEventListener("click", goNext);
+    }
+
+    function renderNotes(stage) {
+      stage.innerHTML = `
+        <div class="card notes-card">
+          <div class="notes-block">
+            <h2 class="notes-title">Number System &amp; Disk Numerical Formulas</h2>
+            <ul class="notes-ul">
+              <li><strong>Conversions:</strong> Decimal → Base <em>r</em> (divide int by <em>r</em> bottom-up; multiply fraction by <em>r</em> top-down). Binary ↔ Octal (3 bits) · Binary ↔ Hex (4 bits: A=10, B=11, C=12, D=13, E=14, F=15).</li>
+              <li><strong>Hard Disk Surfaces:</strong> <strong>m = 2n</strong> (for <em>n</em> plates). <strong>Capacity = m × t × p × s bytes</strong>.</li>
+              <li><strong>Recording Density:</strong> <strong>D = (s × p) / (π × d) bytes/inch</strong> (d = inner track diameter).</li>
+              <li><strong>Access Time:</strong> <strong>Access Time = Seek Time (T<sub>s</sub>) + Latency Time (t<sub>L</sub>)</strong> (Seek = 0 for fixed-head disks).</li>
+              <li><strong>Magnetic Tape Capacity:</strong> <strong>Capacity = Density (bpi) × Length (feet × 12)</strong> bytes.</li>
+            </ul>
+          </div>
+
+          <div class="notes-block">
+            <h2 class="notes-title">Five Generations of Computers (Table 1.1)</h2>
+            <div class="table-scroll">
+              <table>
+                <thead>
+                  <tr><th>Gen</th><th>Period</th><th>Switching Tech</th><th>OS &amp; Language</th><th>Examples</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td><strong>1st</strong></td><td>1940–56</td><td>Vacuum Tube</td><td>No OS · Machine</td><td>ENIAC, EDVAC, UNIVAC-1</td></tr>
+                  <tr><td><strong>2nd</strong></td><td>1956–63</td><td>Transistor</td><td>No OS · Assembly (FORTRAN/ALGOL/COBOL)</td><td>PDP-8, IBM 1400/7090, CDC 3600</td></tr>
+                  <tr><td><strong>3rd</strong></td><td>1964–71</td><td>IC (SSI→MSI)</td><td>Yes OS · High Level (BASIC)</td><td>IBM 360/370, NCR 395, B6500</td></tr>
+                  <tr><td><strong>4th</strong></td><td>1971–Now</td><td>Microprocessor (LSI/VLSI)</td><td>Yes OS · High Level</td><td>Intel 4004, Apple II, Altair 8800</td></tr>
+                  <tr><td><strong>5th</strong></td><td>Now &amp; Beyond</td><td>AI &amp; Parallelism</td><td>Yes OS · LISP, Prolog</td><td>Neural nets, massively parallel</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="notes-block">
+            <h2 class="notes-title">Memory, Optical Disks, Ports &amp; Printers</h2>
+            <ul class="notes-ul">
+              <li><strong>Speed Hierarchy:</strong> Registers (0.5–2 ns) → Cache SRAM (0.5–2.5 ns, 2–3% RAM) → DRAM (50–70 ns) → HDD (5–20 ms) → Magnetic Tape.</li>
+              <li><strong>Optical &amp; Winchester:</strong> CD-ROM (12 cm, ~650 MB, 1X=150 KB/s), WORM/CD-R (write once), CD-RW (phase-change), DVD (4.7–20 GB, 1X=1.38 MB/s), Winchester (sealed 7200 rpm magnetic HDD).</li>
+              <li><strong>Ports:</strong> Parallel (8-bit short), Serial (1-bit long), USB (up to 127 PnP), SCSI (32-bit, daisy-chain up to 7).</li>
+              <li><strong>Monitors &amp; Printers:</strong> CRT (electron gun, bulky), LCD (TFT, fixed res), LED (~3x LCD life). Impact (Dot-Matrix/Daisy-Wheel/Line: carbon copies) vs Non-Impact (Inkjet ≥700 cps, Laser 10–200 ppm).</li>
+              <li><strong>Utilities:</strong> CHKDSK (/f logical, /r bad sectors), Defragmenter (contiguous files), Zip (text compresses best), System Restore (.dll/registry only).</li>
+            </ul>
+          </div>
+
+          <div class="notes-block">
+            <h2 class="notes-title">Software, Licensing, Malware, OSS, Cloud &amp; OS</h2>
+            <ul class="notes-ul">
+              <li><strong>Translators:</strong> Assembler (asm→bin), Compiler (4 phases→object code), Interpreter (line-by-line, no obj file), Linker (object+libs→exe).</li>
+              <li><strong>Licenses:</strong> Individual (Perpetual vs Subscription), OSS (6 OSD rules), Commercial (Traditional, Transaction, Rental SaaS/PaaS, Partnerships).</li>
+              <li><strong>Malware &amp; AV:</strong> Virus (needs host), Worm (network self-replicating), Trojan (disguised, no self-rep), Rootkit (hides tasks), Trap Door (auth bypass), Logic Bomb (date/event trigger). AV: Signature, Heuristic, File Emulation.</li>
+              <li><strong>OSS &amp; Cloud:</strong> LAMP (Linux, Apache, MySQL, PHP); Cloud = Sharing, Scalability, Self-service, Pay-per-use (IaaS, PaaS, SaaS).</li>
+              <li><strong>OS Execution:</strong> Batch (Monitor, offline) · Multiprogramming (JCL, max CPU use) · Time-Sharing (quantum bursts, min response time).</li>
+            </ul>
+          </div>
+
+          <div class="notes-block">
+            <h2 class="notes-title">OSI (7 Layers) vs TCP/IP (4 Layers) &amp; Internet</h2>
+            <div class="table-scroll">
+              <table>
+                <thead>
+                  <tr><th>OSI Layer</th><th>TCP/IP Layer</th><th>Key Devices / Protocols / Units</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>7 App · 6 Pres · 5 Session</td><td><strong>Application</strong></td><td>HTTP (:80), FTP (:21), DNS, SMTP · Gateway</td></tr>
+                  <tr><td>4 Transport</td><td><strong>Transport</strong></td><td>TCP (reliable) / UDP (fast) · Segments</td></tr>
+                  <tr><td>3 Network</td><td><strong>Internet</strong></td><td>IP (32-bit IPv4 / 128-bit IPv6), Packets · <strong>Router</strong></td></tr>
+                  <tr><td>2 Data-Link · 1 Physical</td><td><strong>Host-to-Host Network</strong></td><td>Frames (MAC), Bits · <strong>Switch</strong>, Bridge, Hub, Repeater</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <ul class="notes-ul" style="margin-top: 10px;">
+              <li><strong>Topologies:</strong> Bus (backbone + terminators), Star (central hub), Ring (active token loop), Tree (hierarchical stars on bus).</li>
+              <li><strong>IPv4 Private:</strong> 10.0.0.0/8 · 172.16–31.x.x · 192.168.0.0/16 · URL = human resource address; DNS (1983) resolves domain → IP.</li>
+              <li><strong>Web II:</strong> Cookies (text tokens, non-executable), Proxy (port 8080 cache/filter), Wiki (Cunningham 1995, MediaWiki/Vedyadhara), E-Learning (Analysis→Design→Impl→Verification, MOODLE).</li>
+            </ul>
+          </div>
+        </div>
+      `;
+    }
+
+    function render() {
+      updateHeader();
+      renderSegmented();
+      renderSubbar();
+      const stage = document.getElementById("stage");
+      stage.classList.toggle("notes-scroll", state.mode === "notes");
+
+      if (state.mode === "flashcards") renderFlashcards(stage);
+      else if (state.mode === "mcq") renderMcq(stage);
+      else if (state.mode === "fib") renderFib(stage);
+      else if (state.mode === "tf") renderTf(stage);
+      else if (state.mode === "qa") renderQa(stage);
+      else renderNotes(stage);
+    }
+
+    document.querySelectorAll(".seg-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.mode = btn.dataset.mode;
+        saveState();
+        render();
+      });
+    });
+
+    document.getElementById("topicSelect").addEventListener("change", (e) => {
+      state.topic = e.target.value;
+      state.fcIndex = 0;
+      state.fcFlipped = false;
+      state.mcqIndex = 0;
+      state.fibIndex = 0;
+      state.tfIndex = 0;
+      state.qaIndex = 0;
+      saveState();
+      render();
+    });
+
+    document.getElementById("modeToggleBtn").addEventListener("click", () => {
+      if (state.mode === "flashcards") {
+        state.fcOnlyReview = !state.fcOnlyReview;
+        state.fcIndex = 0;
+        state.fcFlipped = false;
+      } else if (state.mode === "mcq") {
+        state.mcqRetryWrong = !state.mcqRetryWrong;
+        state.mcqIndex = 0;
+      } else if (state.mode === "fib") {
+        state.fibRetryWrong = !state.fibRetryWrong;
+        state.fibIndex = 0;
+      } else if (state.mode === "tf") {
+        state.tfRetryWrong = !state.tfRetryWrong;
+        state.tfIndex = 0;
+      } else if (state.mode === "qa") {
+        state.qaPractice = !state.qaPractice;
+      }
+      saveState();
+      render();
+    });
+
+    document.getElementById("resetBtn").addEventListener("click", () => {
+      localStorage.removeItem(STORAGE_KEY);
+      state = loadState();
+      render();
+    });
+
+    document.addEventListener("keydown", (e) => {
+      const tag = document.activeElement?.tagName;
+      if (tag === "INPUT" || tag === "SELECT" || tag === "TEXTAREA") return;
+
+      if (state.mode === "flashcards") {
+        const items = getFilteredItems(FLASHCARDS, "flashcards");
+        if (e.code === "Space") {
+          e.preventDefault();
+          state.fcFlipped = !state.fcFlipped;
+          saveState();
+          render();
+        } else if (e.key === "ArrowRight" && state.fcIndex < items.length - 1) {
+          state.fcIndex++;
+          state.fcFlipped = false;
+          saveState();
+          render();
+        } else if (e.key === "ArrowLeft" && state.fcIndex > 0) {
+          state.fcIndex--;
+          state.fcFlipped = false;
+          saveState();
+          render();
+        }
+      } else if (state.mode === "mcq") {
+        const items = getFilteredItems(MCQS, "mcq");
+        const item = items[state.mcqIndex];
+        if (!item) return;
+        if (["1", "2", "3", "4"].includes(e.key) && state.mcqAnswered[item.id] === undefined) {
+          state.mcqAnswered[item.id] = Number(e.key) - 1;
+          saveState();
+          render();
+        } else if (e.key === "ArrowRight" && state.mcqIndex < items.length - 1) {
+          state.mcqIndex++;
+          saveState();
+          render();
+        } else if (e.key === "ArrowLeft" && state.mcqIndex > 0) {
+          state.mcqIndex--;
+          saveState();
+          render();
+        }
+      } else if (state.mode === "fib") {
+        const items = getFilteredItems(FIBS, "fib");
+        if (e.key === "ArrowRight" && state.fibIndex < items.length - 1) {
+          state.fibIndex++;
+          saveState();
+          render();
+        } else if (e.key === "ArrowLeft" && state.fibIndex > 0) {
+          state.fibIndex--;
+          saveState();
+          render();
+        } else if (e.key === "Enter" && state.fibAnswered[items[state.fibIndex]?.id] !== undefined && state.fibIndex < items.length - 1) {
+          state.fibIndex++;
+          saveState();
+          render();
+        }
+      } else if (state.mode === "tf") {
+        const items = getFilteredItems(TRUE_FALSE, "tf");
+        const item = items[state.tfIndex];
+        if (!item) return;
+        if ((e.key.toLowerCase() === "t" || e.key.toLowerCase() === "f") && state.tfAnswered[item.id] === undefined) {
+          state.tfAnswered[item.id] = e.key.toLowerCase() === "t";
+          saveState();
+          render();
+        } else if (e.key === "ArrowRight" && state.tfIndex < items.length - 1) {
+          state.tfIndex++;
+          saveState();
+          render();
+        } else if (e.key === "ArrowLeft" && state.tfIndex > 0) {
+          state.tfIndex--;
+          saveState();
+          render();
+        }
+      } else if (state.mode === "qa") {
+        const items = getFilteredItems(WRITTEN_QA, "qa");
+        if (e.key === "ArrowRight" && state.qaIndex < items.length - 1) {
+          state.qaIndex++;
+          saveState();
+          render();
+        } else if (e.key === "ArrowLeft" && state.qaIndex > 0) {
+          state.qaIndex--;
+          saveState();
+          render();
+        }
+      }
+    });
+
+    render();
+  </script>
+</body>
+</html>
